@@ -9,11 +9,11 @@
 {% include head.html %}
 
 <body>
-  <button onclick="print()" class="print-button d-print-none">
+  <button onclick="print()" class="print-button d-print-none" data-print-url="{{ '/print' | relative_url }}">
     <i class="fas fa-file-pdf"></i>Print
   </button>
 
-  <button onclick="generatePDF()" class="pdf-button d-print-none" id="pdfButton">
+  <button onclick="generatePDF()" class="pdf-button d-print-none" id="pdfButton" data-print-url="{{ '/print' | relative_url }}">
     <i class="fas fa-file-pdf"></i>PDF
   </button>
 
