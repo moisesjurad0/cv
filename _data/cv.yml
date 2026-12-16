@@ -39,9 +39,8 @@ languages:
 certifications:
   - text: Professional Scrum Developer I (PSD I)
     url: "https://www.credly.com/badges/f7f1e6b9-8647-40b6-ba52-098d20e9b77e"
-  # Optional second line, off for now.
-  # - text: "Microsoft Certified: Azure Fundamentals (AZ-900)"
-  #   url: "https://www.credly.com/badges/bb220481-e07d-407f-8585-219bb54c4135"
+  - text: "Microsoft Certified: Azure Fundamentals (AZ-900)"
+    url: "https://www.credly.com/badges/bb220481-e07d-407f-8585-219bb54c4135"
 
 # CHANGE C4: education was missing from the one-page CV.
 education:
