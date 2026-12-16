@@ -30,7 +30,7 @@ skills:
     items: REST, OpenAPI, RFC 9457, Event-Driven, Hexagonal Architecture, CQRS, TDD
   # CHANGE C3: new group.
   - title: AI-Assisted Engineering
-    items: Claude Code (multi-agent workflows, hooks, plugins), MCP servers
+    items: Claude Code and Agent SDK (multi-agent, hooks, plugins), Azure AI Foundry, MCP servers
 
 languages:
   - { name: Spanish, level: Native }
@@ -64,7 +64,8 @@ experience:
       - "Designed an event-driven pipeline that centralized cement-bag orders: Azure Logic Apps captures each order email and FastAPI on Azure Functions loads it into Azure SQL."
       - Deploy and operate Python services on Azure App Service; built data-extraction tools and automated PDF generation (WeasyPrint).
       # CHANGE C7: Terraform added to this bullet (it was only in the tech line).
-      - Administer Azure DevOps (CI/CD pipelines, releases, approvals) and manage Azure resources with Terraform; provisioned the Azure Service Bus infrastructure and handed it over to the team using it.
+      - Administer Azure DevOps (CI/CD pipelines, releases, approvals) and manage Azure resources with Terraform; provisioned Azure Service Bus and handed it over to the team using it.
+      - Work with Azure AI Foundry hosted agents (state kept in Foundry) and the Claude Agent SDK.
     tech: Python, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform
   - role: Python Developer
     company: Self-employed
