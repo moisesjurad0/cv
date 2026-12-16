@@ -1,23 +1,33 @@
 #
+# Full version of the CV (rendered at /full/ by the Orbit theme) and source of the LinkedIn profile.
+# The one-page CV is a separate file: cv.yml.
+#
+# The text is written to be pasted into LinkedIn as it renders: short paragraphs, plain "- " bullets,
+# no bold, no tables. LinkedIn limits: About 2,600 characters, each Experience description 2,000.
+# Headline options, top skills and the Featured plan are in linkedin.yml.
+#
+# open_data: facts only the owner knows. They render only when `show_open_data: true` in _config.yml,
+# so the published page never shows a placeholder.
+#
 # Be aware that even a small syntax error here can lead to failures in output.
 #
 
 sidebar:
   position: left # position of the sidebar : left or right
-  about: True # set to False or comment line if you want to remove the "how to use?" in the sidebar
+  about: False # the "About Theme" block of the original template
   education: True # set to False if you want education in main section instead of in sidebar
 
   # Profile information
   name: Moises Jurado
-  tagline: Python Developer | Backend | DevOps | PSD I
+  tagline: Python Engineer | Backend | DevOps
   avatar: profile.png #place a 100x100 picture inside /assets/images/ folder and provide the name of the file below
 
   # Sidebar links
   email: moises003@gmail.com
   phone: #012 345 6789
-  timezone: America/Perú Timezone
+  timezone: America/Lima
   citizenship:
-  website: moisesjurad0.github.io/online-cv #do not add http://
+  website: moisesjurad0.github.io #do not add http://
   linkedin: moisesjurad0
   xing: #alandoe
   github: moisesjurad0
@@ -36,679 +46,288 @@ sidebar:
   languages:
     title: Languages
     info:
-      - idiom: English
-        level: Professional
-
       - idiom: Spanish
         level: Native
 
-  # interests:
-  #   title: Interests
-  #   info:
-  #     - item: Climbing
-  #       link:
+      - idiom: English
+        level: Professional
 
-  #     - item: Snowboarding
-  #       link:
-
-  #     - item: Cooking
-  #       link:
-
+# LinkedIn "About". The first two lines are what shows before "see more".
 career-profile:
-  title: Career Profile
+  title: About
   summary: |
-    ++ Hi 👋
-    I'm Moises, I'm a Python Developer with a strong background in Backend and DevOps.
-    thanks for visiting my profile 🙇‍♂️ 
+    I build Python backends and the road they ship on. I'm a backend engineer with 13+ years in software: I design REST APIs and event-driven automation with FastAPI on Azure and AWS, and I own the delivery path too, from CI/CD to infrastructure as code.
 
-    ++ Core skills:
-    - Python ▹ FastAPI, SQLAlchemy, SQLModel, Pydantic, Scrapy, Uvicorn, Gunicorn, Jinja2, WeasyPrint, Requests, Playwright, Selenium, ChromeDriver, Beautiful Soup, Pandas, Pytest
-    - Databases ▹ Azure SQL, Microsoft SQL Server, Oracle Database (PL/SQL), SQLite
-    - Cloud ▹ Azure, AWS
-    - DevOps ▹ Azure DevOps, GitHub Actions, BitBucket Pipelines, Docker & Docker Compose
-    - API Design ▹ REST, Swagger, RFC 9457
+    What I do today
 
-    ++ Checkout my GitHub: 
-    github.com/moisesjurad0
+    At Grupo UNACEM I build the APIs and the data model of the Inventories backend behind the Progresolplus platform. I run Python services on Azure (App Service, Functions, Logic Apps, Azure SQL), administer Azure DevOps for the project repositories and manage Azure resources with Terraform.
 
-    ++ Checkout my Credly:
-    credly.com/users/moisesjurad0
+    Where I come from
+
+    Before Python I spent more than seven years writing Java and .NET for telecom, health and hospitality companies. Working for Claro (América Móvil), I was promoted to Technical Leader of the team behind the automatic notifications of the prepaid business, a channel that generated about US$15 million in monthly revenue. That is where I learned to care about production: releases, monitoring and clean handovers.
+
+    What I build in the open
+
+    - panoptic-board: a dashboard for people who run many AI agents. FastAPI, SQLAlchemy, SQLite and an MCP server on a hexagonal core, with 560+ tests.
+    - design&ship: a Claude Code plugin for infrastructure changes. Measure first, design, get approval, then execute once.
+
+    I work with AI coding agents every day (Claude Code: multi-agent orchestration, hooks, test-first delivery) and I hold them to the same rule I hold myself: nothing is done without a commit, a test run or a link that proves it.
+
+    How I can help
+
+    Backend and platform work where Python, cloud and delivery meet. I'm based in Peru (UTC-5), I work in English and Spanish, and I'm comfortable in remote teams.
+
+    Core stack: Python, FastAPI, SQLAlchemy, Pydantic, Pytest, PostgreSQL, Azure SQL, Azure (App Service, Functions, Logic Apps, Key Vault), AWS (Lambda, API Gateway, DynamoDB, SAM), Terraform, Docker, Kubernetes, Azure DevOps, GitHub Actions.
+
+    moises003@gmail.com · github.com/moisesjurad0
+
 education:
   title: Education
   info:
-    # - degree: MSc in Computer Science
-    #     university: University of London
-    #     time: 2011 - 2012
-    #     details: |
-    #       Describe your study here lorem ipsum dolor sit amet, consectetuer
-    #       adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum
-    #       sociis natoque penatibus et magnis dis parturient montes, nascetur
-    #       ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu,
-    #       pretium quis, sem.
-    #         - Bullet point
-    #         - Bullet point
-    #   - degree: BSc in Applied Mathematics
-    #     university: Bristol University
-    #     time: 2007 - 2011
-    #     details: |
-    #       Describe your study here lorem ipsum dolor sit amet, consectetuer
-    #       adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum
-    #       sociis natoque penatibus et magnis dis parturient montes, nascetur
-    #       ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu,
-    #       pretium quis, sem.
-    #         - Bullet point
-    #         - Bullet point
     - degree: Systems Analyst
       university: Universidad de Piura - Escuela Tecnológica Superior
       time: 2007 - 2009
-      details: |
-        Describe your study here lorem ipsum dolor sit amet, consectetuer
-        adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum
-        sociis natoque penatibus et magnis dis parturient montes, nascetur
-        ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu,
-        pretium quis, sem.
-          - Bullet point
-          - Bullet point
     - degree: Systems Programmer
       university: Universidad de Piura - Escuela Tecnológica Superior
       time: 2007 - 2008
-      details: |
-        Describe your study here lorem ipsum dolor sit amet, consectetuer
-        adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum
-        sociis natoque penatibus et magnis dis parturient montes, nascetur
-        ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu,
-        pretium quis, sem.
-          - Bullet point
-          - Bullet point
 
 experiences:
-  title: Experiences
+  title: Experience
   info:
     - role: Python Developer
       time: Jan 2024 - Present
       company: Grupo UNACEM
       details: |
-        ++ About:
-        - Started at Digicem (later absorbed by Grupo UNACEM) developing robust REST APIs with FastAPI and designing database schemas using SQLAlchemy and SQLModel for the "Inventories" backend, a critical project supporting the flagship "Progresolplus" platform.
-        - Deployed and scaled Python backend applications using Azure App Service, engineered data extraction tools (Requests, Beautiful Soup), and implemented automated PDF generation using WeasyPrint.
-        - Maintained backend processes and oversaw CI/CD pipelines as an Azure DevOps Administrator for various project repositories to ensure reliable deployments.
-        - Developed an event-driven automation pipeline for cement bag orders, utilizing Azure Logic Apps to capture incoming email events and processing them via FastAPI on Azure Functions, achieving centralized order management in Azure SQL.
-        
-        ++ Technologies:
-        - Python
-        - Python - FastAPI
-        - Python - SQLAlchemy
-        - Python - SQLModel
-        - Python - Requests
-        - Python - Beautiful Soup
-        - Python - WeasyPrint
-        - Microsoft Azure
-        - Azure SQL
-        - Azure App Service
-        - Azure Functions
-        - Azure Logic Apps
-        - Azure DevOps
-        - Azure Key Vault
-        - Docker
-        - Docker Compose
-        - Terraform
-        - Markdown
-        - Mermaid
-        - Marp
-        
-        ++ Process: Agile, Scrum
+        Backend and DevOps work for a cement and building-materials group. I joined through Digicem, which was later absorbed by Grupo UNACEM.
+
+        - Built the REST APIs and database schemas of the Inventories backend with FastAPI, SQLAlchemy and SQLModel. The service supports Progresolplus, the flagship platform.
+        - Designed an event-driven pipeline that centralized cement-bag orders. Azure Logic Apps captures each incoming order email, FastAPI on Azure Functions processes it and Azure SQL stores it.
+        - Deploy and operate Python backend applications on Azure App Service.
+        - Built data-extraction tools with Requests and Beautiful Soup, and automated PDF generation with WeasyPrint.
+        - Administer Azure DevOps for the project repositories: CI/CD pipelines, releases and approvals.
+        - Manage Azure resources as code with Terraform: role assignments, Service Bus, Storage and backup policies, with secrets in Azure Key Vault.
+        - Keep architecture and decisions documented as code with Markdown, Mermaid and Marp.
+
+        Stack: Python, FastAPI, SQLAlchemy, SQLModel, Requests, Beautiful Soup, WeasyPrint, Azure SQL, Azure App Service, Azure Functions, Azure Logic Apps, Azure Key Vault, Azure DevOps, Terraform, Docker, Docker Compose.
+
+        Process: Agile, Scrum.
+      open_data:
+        - "Inventories backend: number of endpoints, or of users and stores that depend on it"
+        - "Order pipeline: orders per month, or manual hours it removed"
+        - "App Service: how many services you run in production"
+        - "WeasyPrint: which document it generates and how many per month"
+        - "Azure DevOps: number of repositories and pipelines you administer"
+        - "Terraform: number of resources or environments managed as code"
 
     - role: Python Developer
       time: Dec 2022 - Dec 2023
-      company: Independent Backend Engineer
+      company: Self-employed
       details: |
-        ++ About:
-        - Developed REST APIs with FastAPI and PostgreSQL
-        - Built cloud-based solutions on AWS
-        - Worked on CI/CD automation and containerization with Docker and GitHub Actions
-        
-        ++ Technologies:
-        - Python
-        - Python - FastAPI
-        - Python - Django
-        - Python - Flask
-        - Python - SQLAlchemy
-        - Python - Robot Framework
-        - Python - RPA Framework
-        - Python - Scrapy
-        - Python - Playwright
-        - Python - Selenium + Chrome Driver
-        - Python - Chromium
-        - PostgreSQL
-        - Docker
-        - Docker Compose
-        - GitHub Actions
-        - AWS
-        - AWS SAM
-        - AWS Lambda
-        - AWS DynamoDB
-        - Kubernetes
-        - Helm
-        - kubectl
-        - Terraform
-        - Terraform Cloud
-        - ArgoCD
-        - Markdown
+        A year of independent backend work in Python, focused on cloud-native delivery on AWS and Azure.
+
+        - Built REST APIs with FastAPI, SQLAlchemy and PostgreSQL, containerized with Docker.
+        - Shipped a serverless API on AWS: FastAPI on Lambda behind API Gateway, with DynamoDB, defined with AWS SAM (CloudFormation) and deployed from GitHub Actions behind a SonarCloud quality gate.
+        - Automated browser workflows and data extraction with Selenium, Playwright and Scrapy, packaged in Docker images.
+        - Provisioned AWS infrastructure with Terraform: VPC, ECS cluster and services, and EC2.
+        - Practised GitOps on Kubernetes: Helm charts deployed by Argo CD with the app-of-apps pattern.
+        - Earned three credentials during the year: Professional Scrum Developer I, Microsoft Azure Fundamentals and AWS Cloud Quest: Cloud Practitioner.
+
+        Stack: Python, FastAPI, SQLAlchemy, PostgreSQL, Selenium, Playwright, Scrapy, Docker, GitHub Actions, AWS SAM, AWS Lambda, API Gateway, DynamoDB, Terraform, Kubernetes, Helm, Argo CD.
+      open_data:
+        - "FastAPI and PostgreSQL API: who it was for and where it ran"
+        - "Client work of the year that can be named"
 
     - role: Lean RPA Analyst
       time: Nov 2020 - Aug 2022
       company: Indra
       details: |
-        ++ Client: Telefónica del Perú
+        Client: Telefónica del Perú (telecom). Automation for the Claims team.
 
-        ++ Sector: Telco
+        - Designed and built Python RPA bots (Selenium, Requests, Pandas) that automated complex claim processes before the telecom regulator and the consumer-protection agency (Osiptel, Indecopi).
+        - Acted as technical lead: owned production deployments, monitoring and troubleshooting.
+        - Mentored teammates and ran DevOps training sessions for the team.
+        - Managed the code repositories and proposed process improvements to stakeholders.
+        - Worked with Blue Prism and its .NET modules (C# and Visual Basic).
 
-        ++ About:
-        - Designed and developed RPA bots and automations for complex telecom claim processes (Osiptel, Indecopi) within the Claims Team.
-        - Acted as the technical lead, overseeing production deployments, monitoring, and troubleshooting.
-        - Mentored team members, conducted DevOps training, managed code repositories, and actively proposed process improvements to stakeholders.
+        Stack: Python, Selenium, Requests, Pandas, Beautiful Soup, pysftp, SQLAlchemy, SQL Server, Docker, Kubernetes, Blue Prism, AWK.
 
-        ++ Technologies:
-        - Python
-        - Python - Requests
-        - Python - Selenium + Chrome Driver
-        - Python - Pandas
-        - Python - Beautiful Soup
-        - Python - pysftp
-        - Python - SQLAlchemy
-        - Microsoft SQL Server
-        - DevOps
-        - Docker, Kubernetes
-        - Blue Prism + .NET modules (C# & Visual Basic)
-        - AWK (Linux)
-
-        ++ Process: Scrum, RPA
-
-        ++ Tools:
-        - Git / BitBucket / BitBucket Pipelines
-        - SonarCloud
-        - Postman
-        - Jira / Trello
-        - Splunk
+        Tools: Git, Bitbucket Pipelines, SonarCloud, Postman, Jira, Splunk. Process: Scrum.
+      open_data:
+        - "Number of bots in production, and cases per month or hours saved"
+        - "Size of the team you led and trained"
 
     - role: Technical Leader
       time: Oct 2019 - Nov 2020
       company: Global HITSS
       details: |
-        ++ Client: Claro (América Móvil)
+        Client: Claro (América Móvil), telecom. Promoted to lead the team I had joined as a developer a year earlier.
 
-        ++ Sector: Telco
+        - Led the delivery of new real-time notifications for prepaid customers: navigation attempt, phone power-on, and degradation of wireless internet (IFI and LTE).
+        - Owned the notification processes end to end: maintenance and documentation aligned with Claro's development standards.
+        - Managed and monitored production releases, sat on the release committees and handed each release over to the support and monitoring teams.
+        - Managed the risk of the initiatives and troubleshot production issues across the prepaid platform and its apps.
+        - Migrated the Linux scripts from the Optiva intelligent network to Ericsson CBIO.
+        - Programmed the EAI integration that reduced the transaction load reaching the intelligent network, with Huawei PCRF as the intermediary.
 
-        ++ About:
-        After my previous experience working for the same client I became technical leader and successfully guided the same team in achieving additional goals, e.g.
-        - "Navigation Attempt for Prepaid Clients - Notification" feature.
-        - "Turning Phone On for Prepaid Clients - Notification" feature.
-        - "Degradation of Wireless Internet IFI and LTE - Notification" feature.
-        - Notifications Processes E2E - Maintenance and documentation aligned to Claro Development Standards.
-        - Management and monitoring of Production Passes.
-        - Risk Management of initiatives.
-        - Issues troubleshooting for Prepaid Platform & Apps.
-        - Participation in the committees of production passes. Transfer to support and monitoring teams.
-        - Linux Scripts migration from using IN (Optiva) to use CBIO (Ericson).
-        - Programming of the EAI integration to reduce the load of transactions reaching the IN, using Huawei PCRF as an intermediary.
+        Stack: Java, Spring, Maven, SOAP, REST, JMS, Message-Driven Beans, Event-Driven Architecture, Oracle WebLogic (SOA, EAI), Oracle Service Bus, Oracle Database (PL/SQL), Linux scripting, AWK.
 
-        ++ Technologies:
-        - Java
-        - Spring
-        - Maven
-        - SOAP
-        - REST
-        - Java Message Service (JMS)
-        - Message-Driven Bean (MDB)
-        - Event-Driven Architecture (EDA)
-        - Oracle WebLogic Server SOA
-        - Oracle WebLogic Server Middleware
-        - Oracle WebLogic EAI
-        - Oracle Service Bus (OSB)
-        - Oracle Database (PL/SQL)
-        - Linux scripting
-        - Apache James Server
-        - Huawei - USSD Push Gateway (Unstructured Supplementary Service Data)
-        - Huawei - IPCC IVR (Internet Protocol Contact Center, Interactive Voice Response)
-        - Mobiera - SAT Push Gateway (Service Access Terminal)
-        - Mahindra - NGAGE Notifications Manager
-        - Nokia - IN Unified OCS (Intelligent Network, Online Charging System)
-        - Optiva - IN (Intelligent Network)
-        - Huawei - PCRF (Policy and Charging Rules Function)
-        - AWK
+        Telecom platforms: Huawei USSD Push Gateway, Huawei IPCC IVR, Huawei PCRF, Mobiera SAT Push Gateway, Mahindra NGAGE, Nokia Unified OCS, Optiva IN.
 
-        ++ Process: Scrum & Waterfall
-
-        ++ Tools:
-        - IBM Rational Team Concert
-        - Git, BitBucket
-        - Apache Subversion (SVN)
-        - SonarQube
-        - Trello
-        - SoapUI
-        - Postman
-        - Spring Tool Suite
-        - Putty, Kitty
-        - KornShell
-        - Vim
-        - WinSCP
+        Process: Scrum and Waterfall.
+      open_data:
+        - "Team size"
+        - "EAI integration: how much load it removed from the intelligent network"
 
     - role: Software Developer
       time: Oct 2018 - Oct 2019
       company: MDP Consulting
       details: |
-        ++ Client: Claro (América Móvil)
+        Client: Claro (América Móvil), telecom.
 
-        ++ Sector: Telco
+        - Developed, tested and delivered documented features and fixes for Automatic Mobile Notifications: interactive notifications, triggered by mobile events, that promote data packages. The channel generated about US$15 million in monthly revenue.
+        - Delivered the Recharge notification, "Triple your phone credit", "Upgrade at data depletion", "Call without phone credit" and the functional notifications engine.
 
-        ++ About:
-        Developed, tested, and delivered documented features and fixes for "Automatic Mobile Notifications". These notifications are aimed at promoting the sale of mobile data packages triggered by mobile events through interactive notifications on mobile phones, resulting in a monthly revenue of approximately $15 million, e.g.
-        - "Recharge - Notification" feature.
-        - "Triple your Phone Credit - Notification" feature.
-        - "Upgrade at Data Depletion - Notification" feature.
-        - "Call without Phone Credit - Notification" feature.
-        - "Functional Notifications Engine" feature.
+        Stack: Java, Spring, Maven, SOAP, REST, JMS, Message-Driven Beans, Event-Driven Architecture, Oracle WebLogic (SOA, EAI), Oracle Service Bus, Oracle Database (PL/SQL), Linux scripting.
 
-        ++ Technologies:
-        - Java
-        - Spring
-        - Maven
-        - SOAP
-        - REST
-        - Java Message Service (JMS)
-        - Message-Driven Bean (MDB)
-        - Event-Driven Architecture (EDA)
-        - Oracle WebLogic Server SOA
-        - Oracle WebLogic Server Middleware
-        - Oracle WebLogic EAI
-        - Oracle Service Bus (OSB)
-        - Oracle Database (PL/SQL)
-        - Linux scripting
-        - Apache James Server
-        - Huawei - USSD Push Gateway (Unstructured Supplementary Service Data)
-        - Huawei - IPCC IVR (Internet Protocol Contact Center, Interactive Voice Response)
-        - Mobiera - SAT Push Gateway (Service Access Terminal)
-        - Mahindra - NGAGE Notifications Manager
-        - Nokia - IN Unified OCS (Intelligent Network, Online Charging System)
-        - Optiva - IN (Intelligent Network)
-
-        ++ Process: Scrum & Waterfall
-
-        ++ Tools:
-        - IBM Rational Team Concert
-        - Git, BitBucket
-        - Apache Subversion (SVN)
-        - SonarQube
-        - Trello
-        - SoapUI
-        - Postman
-        - Spring Tool Suite
-        - Putty, Kitty
-        - KornShell
-        - WinSCP
+        Process: Scrum and Waterfall.
 
     - role: Software Developer
       time: Apr 2018 - Oct 2018
       company: MDP Consulting
       details: |
-        ++ Client: Belmond
+        Client: Belmond (luxury hospitality and travel).
 
-        ++ Sector: Luxury Hospitality and Travel
+        - Contributed to Schools Web: changed the business rules and dynamic fares for local train field trips in Cusco.
+        - Developed Information Screens: real-time informational displays for train passengers.
 
-        ++ About:
-        - Contributed to the "Schools Web" project, modifying business rules and dynamic fares for local train field trips in Cusco.
-        - Developed the "Information Screens" project to provide real-time informational displays for train passengers.
+        Stack: C#, ASP.NET MVC, Razor, WCF, LINQ, Entity Framework, WPF, SQL Server, JavaScript, jQuery, Bootstrap, Azure.
 
-        ++ Technologies:
-        - .NET
-        - C#
-        - ASP.NET MVC
-        - Razor
-        - WCF
-        - LINQ
-        - Entity Framework
-        - IIS
-        - JavaScript
-        - jQuery
-        - Bootstrap
-        - HTML5
-        - CSS3
-        - AJAX
-        - JSON
-        - XML
-        - Microsoft SQL Server
-        - WPF
-        - Azure
-
-        ++ Process: Scrum
-
-        ++ Tools:
-        - Git, BitBucket
-        - SonarQube
-        - OWASP
-        - SoapUI
-        - Postman
+        Process: Scrum.
 
     - role: Software Developer
       time: Aug 2016 - Jun 2017
       company: Sanitas Perú EPS
       details: |
-        ++ Sector: Health
+        Sector: health.
 
-        ++ About:
-        - Developed and maintained features for the primary affiliations and sales application.
-        - Created a Windows service for real-time reporting of affiliations and interactions to the National Superintendence of Health (SUSALUD) using WebSphere MQ.
-        - Conducted training sessions on Git and GitLab for the developer team to improve version control practices.
+        - Developed and maintained features of the main affiliations and sales application.
+        - Built a Windows service that reports affiliations and interactions in real time to the National Superintendence of Health (SUSALUD) over WebSphere MQ.
+        - Trained the developer team in Git and GitLab to improve version-control practices.
 
-        ++ Technologies:
-        - .NET
-        - C#
-        - ASP.NET MVC
-        - Razor
-        - WCF
-        - LINQ
-        - NHibernate
-        - Fluent NHibernate
-        - IIS
-        - JavaScript
-        - jQuery
-        - Node.js, Grunt, grunt-sri
-        - Bootstrap
-        - HTML5
-        - CSS3
-        - AJAX
-        - JSON
-        - XML
-        - Oracle Database (PL/SQL)
-        - Windows Services
-        - WebSphere MQ
+        Stack: C#, ASP.NET MVC, Razor, WCF, LINQ, NHibernate, Oracle Database (PL/SQL), Windows Services, WebSphere MQ, JavaScript, jQuery, Bootstrap.
 
-        ++ Process: Agile
-
-        ++ Tools:
-        - Git, GitLab
-        - SoapUI
-        - Postman
+        Process: Agile.
 
     - role: Software Developer
       time: Aug 2014 - Aug 2016
       company: Cosapi Data
       details: |
-        ++ Client: Claro (América Móvil)
+        Client: Claro (América Móvil), telecom.
 
-        ++ Sector: Telco
+        - Developed, documented and implemented features across 12+ internal applications for the prepaid, postpaid and sales web platforms.
+        - Served as the level-3 escalation point: resolved more than 150 complex helpdesk tickets across 20+ applications.
 
-        ++ About:
-        - Developed, documented, and implemented multiple features across 12+ internal applications, focusing on prepaid, postpaid, and sales web platforms.
-        - Served as a level 3 escalation point, successfully resolving over 150 complex helpdesk tickets across 20+ applications.
+        Stack: C#, Visual Basic, ASP.NET, WCF, LINQ, Oracle Database (PL/SQL), JavaScript, jQuery, Bootstrap, AutoIt.
 
-        ++ Technologies:
-        - .NET
-        - C#
-        - Visual Basic
-        - ASP.NET
-        - WCF
-        - IIS
-        - LINQ
-        - JavaScript
-        - jQuery
-        - Bootstrap
-        - HTML
-        - CSS
-        - AJAX
-        - JSON
-        - XML
-        - Oracle Database (PL/SQL)
-        - AutoIt
-
-        ++ Process: Waterfall
-
-        ++ Tools:
-        - SoapUI
-        - CA Harvest
-        - Microsoft Team Foundation Server
+        Process: Waterfall.
 
     - role: Software Developer
       time: Oct 2013 - Jun 2014
       company: Matzziel Salcedo Consultores
       details: |
-        ++ Client: Retirement Military Cooperative Aid (ACMR Perú) & In-house projects
-        
-        ++ About: 
-        - Developed a comprehensive application for managing collections, bonuses, and loans for ACMR Perú.
-        - Built and enhanced an in-house "Warehouse Management" application, implementing new modules and integrating it with Siscont (third-party software).
-        - Executed a successful database migration to SQL Server 2008 and upgraded the DevExpress UI framework.
+        Client: Retirement Military Cooperative Aid (ACMR Perú), plus in-house projects.
 
-        ++ Technologies:
-        - .NET
-        - C#
-        - Visual Basic
-        - Microsoft SQL Server
-        - DevExpress
-        - Siscont
+        - Developed an application to manage collections, bonuses and loans for ACMR Perú.
+        - Built new modules for the in-house Warehouse Management application and integrated it with Siscont, a third-party package.
+        - Migrated the database to SQL Server 2008 and upgraded the DevExpress UI framework.
+
+        Stack: C#, Visual Basic, SQL Server, DevExpress.
 
     - role: System Assistant
       time: Mar 2013 - Aug 2013
       company: METROIL
       details: |
-        ++ Sector: Metrology Services
+        Sector: metrology services.
 
-        ++ About:
-        - Maintained the internal "Calibrations app" for a company specializing in measuring device certification.
-        - Provided technical support to Debian users, ensuring seamless remote desktop connectivity to Windows Servers via rdesktop.
+        - Maintained the internal Calibrations application of a company that certifies measuring devices.
+        - Supported Debian users and kept their remote desktop access to Windows Servers working (rdesktop).
 
-        ++ Technologies:
-        - .NET
-        - Visual Basic 6.0
-        - Visual Basic
-        - Microsoft SQL Server
-        - Microsoft Windows Server
-        - Debian GNU/Linux
+        Stack: Visual Basic 6.0, Visual Basic, .NET, SQL Server, Windows Server, Debian GNU/Linux.
+
+projects:
+  title: Projects
+  intro: Open-source work, all public on GitHub.
+  assignments:
+    - title: panoptic-board
+      link: "https://github.com/moisesjurad0/panoptic-board"
+      tagline: "One page for the person who runs many AI agents. Python, FastAPI, SQLAlchemy, SQLite and an MCP server on a hexagonal, CQRS core whose layer rules are enforced in CI. 560+ tests on Linux, Windows and macOS. MIT licence."
+    - title: design&ship
+      link: "https://github.com/moisesjurad0/design-and-ship"
+      tagline: "A Claude Code plugin for infrastructure and multi-repository changes: measure first, design, get a GO, then execute in one clean batch. MIT licence."
+    - title: Questions API on AWS Serverless
+      link: "https://github.com/moisesjurad0/scraper.quiz01.py.aws.serverless"
+      tagline: "FastAPI on AWS Lambda with API Gateway and DynamoDB, defined with AWS SAM and deployed from GitHub Actions."
+    - title: AWS infrastructure with Terraform
+      link: "https://github.com/moisesjurad0/scraper.quiz01.terraform"
+      tagline: "VPC, ECS cluster and services, and EC2, as code."
+    - title: Argo CD app of apps
+      link: "https://github.com/moisesjurad0/k8s-argoCD-app-of-apps-definition"
+      tagline: "GitOps on Kubernetes with Helm charts and Argo CD."
+
+# Grouped skills, without self-rated percentages. linkedin.yml says which five go on top.
+skill-groups:
+  title: Skills
+  groups:
+    - name: Python and backend
+      items: Python, FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Scrapy, Pandas, Requests, Beautiful Soup, WeasyPrint, REST APIs, OpenAPI, RFC 9457
+    - name: Cloud
+      items: Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL), Amazon Web Services (Lambda, API Gateway, DynamoDB, SAM, CloudFormation, ECS, EC2)
+    - name: DevOps and infrastructure as code
+      items: Azure DevOps, GitHub Actions, Bitbucket Pipelines, CI/CD, Docker, Docker Compose, Kubernetes, Helm, Argo CD, Terraform, SonarCloud
+    - name: Databases
+      items: PostgreSQL, Azure SQL, Microsoft SQL Server, Oracle Database (PL/SQL), SQLite, DynamoDB
+    - name: Architecture and practices
+      items: Event-Driven Architecture, Hexagonal Architecture, Clean Architecture, CQRS, Test-Driven Development, Scrum
+    - name: AI-assisted engineering
+      items: Claude Code (multi-agent orchestration, hooks, plugins), Model Context Protocol (MCP) servers
+    - name: Earlier stack
+      items: Java, Spring, JMS, Oracle WebLogic, Oracle Service Bus, C#, ASP.NET MVC, WCF, Entity Framework, NHibernate, Blue Prism
 
 certifications:
   title: Certifications
   list:
-    # - name: CV Builder
-    #   start: 2020
-    #   end: 2021
-    #   organization: Microsoft
-    #   credentialid: 111-222
-    #   credentialurl: www.google.com
-    #   credentialname: Google
-    #   details: |
-    #     Details about cert. Lorem ipsum dolor sit amet, consectetur
-    #     adipiscing elit.
-    #     Nullam eget orci purus. Nullam ultrices neque nibh.
-    #     Aenean fermentum, felis vulputate suscipit accumsan,
-    #     sem enim bibendum augue, sed convallis arcu lacus at dui.
-    #     Pellentesque et nibh suscipit, vestibulum turpis eu, semper tortor.
-    #     Praesent felis nibh, eleifend id eleifend id, dictum id enim.
-    #     Praesent venenatis erat non augue suscipit consectetur.
-
-    #     Second paragraph. Sed eleifend enim ante, vitae efficitur purus
-    #     fringilla vel. Ut euismod, sem sed vulputate venenatis,
-    #     justo diam viverra velit, sed rhoncus leo leo eu justo.
-    #     Suspendisse placerat risus ante, sed porta nisi blandit at.
-    # - name: Git learning
-    #   start: 2019
-    #   end:
-    #   organization: Microsoft
-    #   credentialid: 111-222
-    #   credentialurl: www.github.com
-    #   credentialname: Github
-    #   details: |
-    #     Older certification. Lorem ipsum dolor sit amet, consectetur
-    #     adipiscing elit.
-    #     Nullam eget orci purus. Nullam ultrices neque nibh.
-    #     Aenean fermentum, felis vulputate suscipit accumsan,
-    #     sem enim bibendum augue, sed convallis arcu lacus at dui.
-    #     Pellentesque et nibh suscipit, vestibulum turpis eu, semper tortor.
-    #     Praesent felis nibh, eleifend id eleifend id, dictum id enim.
-    #     Praesent venenatis erat non augue suscipit consectetur.
-    - name: "AWS Cloud Quest: Cloud Practitioner"
-      start: May. 2023
+    - name: Professional Scrum Developer™ I (PSD I)
+      start: Feb. 2023
       end:
-      organization: Amazon Web Services Training and Certification
+      organization: Scrum.org
       credentialid:
-      credentialurl: https://www.credly.com/badges/128f217b-6f25-47d2-9fe7-c955a6dc4ba9
-      credentialname:
+      credentialurl: www.credly.com/badges/f7f1e6b9-8647-40b6-ba52-098d20e9b77e
+      credentialname: Credly badge
       details:
     - name: "Microsoft Certified: Azure Fundamentals"
       start: Apr. 2023
       end:
       organization: Microsoft
       credentialid: I699-5411
-      credentialurl: https://www.credly.com/badges/bb220481-e07d-407f-8585-219bb54c4135
-      credentialname:
+      credentialurl: www.credly.com/badges/bb220481-e07d-407f-8585-219bb54c4135
+      credentialname: Credly badge
       details:
-    - name: Professional Scrum Developer™ I (PSD I)
-      start: Feb. 2023
+    - name: "AWS Cloud Quest: Cloud Practitioner (training badge)"
+      start: May. 2023
       end:
-      organization: Scrum.org
+      organization: Amazon Web Services Training and Certification
       credentialid:
-      credentialurl: https://www.credly.com/badges/f7f1e6b9-8647-40b6-ba52-098d20e9b77e
-      credentialname:
+      credentialurl: www.credly.com/badges/128f217b-6f25-47d2-9fe7-c955a6dc4ba9
+      credentialname: Credly badge
       details:
     - name: Scrum Foundation Professional Certificate - SFPC™
       start: Aug. 2020
       end:
       organization: CertiProf
       credentialid:
-      credentialurl: https://www.credly.com/badges/dccdadd2-265a-436b-9c1c-ff9f6af6d5f0
-      credentialname:
+      credentialurl: www.credly.com/badges/dccdadd2-265a-436b-9c1c-ff9f6af6d5f0
+      credentialname: Credly badge
       details:
-
-# projects:
-#   title: Projects
-#   intro: >
-#     You can list your side projects in this
-#     section. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-#     Vestibulum et ligula in nunc bibendum fringilla a eu lectus.
-#   assignments:
-#     - title: Velocity
-#       link: "#hook"
-#       tagline: "A responsive website template designed to help startups promote, market and sell their products."
-
-#       - title: DevStudio
-#         link: "#"
-#         tagline: "A responsive website template designed to help web developers/designers market their services."
-
-#       - title: Tempo
-#         link: "#"
-#         tagline: "A responsive website template designed to help startups promote their products or services and to attract users &amp; investors"
-
-#       - title: Atom
-#         link: "#"
-#         tagline: "A comprehensive website template solution for startups/developers to market their mobile apps."
-
-#       - title: Delta
-#         link: "#"
-#         tagline: "A responsive Bootstrap one page theme designed to help app developers promote their mobile apps"
-
-# oss:
-#     title: OSS Contributions
-#     intro: >
-#       You can list your open source software contributions in this
-#       section. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-#       Vestibulum et ligula in nunc bibendum fringilla a eu lectus.
-#     contributions:
-#       - title: Tempo
-#         link: "#"
-#         tagline: "A responsive website template designed to help startups promote their products or services and to attract users &amp; investors"
-
-#       - title: Atom
-#         link: "#"
-#         tagline: "A comprehensive website template solution for startups/developers to market their mobile apps."
-
-#       - title: Delta
-#         link: "#"
-#         tagline: "A responsive Bootstrap one page theme designed to help app developers promote their mobile apps"
-
-# publications:
-#     title: Publications
-#     intro: |
-#       You can list your publications in this section. Lorem ipsum dolor sit
-#       amet, consectetur adipiscing elit. Vestibulum et ligula in nunc
-#       bibendum fringilla a eu lectus.
-#     papers:
-#       - title: The Art of Computer Programming
-#         link: "#"
-#         authors: Donald E. Knuth
-#         conference: Addison-Wesley, 1968
-
-#       - title: "Genetic Programming III: Darwinian Invention &amp; Problem Solving"
-#         link: "#"
-#         authors: Koza, J.R., Andre, D., Bennett, F.H., Keane, M.A.
-#         conference: "Morgan Kaufmann Publishers Inc., San Francisco, CA, USA, 1st edn. (1999)"
-
-#       - title: A syntax directed compiler for Algol 60
-#         link: "#"
-#         authors: Edgar T. Irons
-#         conference: "Comm. ACM 4 (1961), 51–55"
-
-# skills:
-#   title: Skills &amp; Proficiency
-
-#   toolset:
-#     - skill:
-#       name: Python => Requests, Selenium, Beautiful Soup, Pandas
-#       level: 100%
-
-#     - skill:
-#       name: Python - RPA Framework & Robot Framework & Robocorp
-#       level: 70%
-
-#     - skill:
-#       name: Python - Django & Flask
-#       level: 70%
-
-#     - skill:
-#       name: Docker & Compose
-#       level: 70%
-
-#     - skill:
-#       name: AWS, Azure
-#       level: 65%
-
-#     - skill:
-#       name: Javascript & jQuery
-#       level: 70%
-
-#     - skill:
-#       name: HTML5 & CSS
-#       level: 70%
-
-#     - skill:
-#       name: C#
-#       level: 100%
-
-#     - skill:
-#       name: Java
-#       level: 80%
-
-#     - skill:
-#       name: Git & GitHub & Github Actions, GitLab
-#       level: 90%
-
-#     - skill:
-#       name: Jenkins
-#       level: 60%
-
-#     - skill:
-#       name: Jekyll
-#       level: 50%
-
-#     - skill:
-#       name: Oracle Database
-#       level: 75%
-
-#     - skill:
-#       name: SQL Server
-#       level: 75%
-
-#     - skill:
-#       name: Scrum
-#       level: 85%
 
 footer: >
   Designed with <i class="fas fa-heart"></i> by <a href="http://themes.3rdwavemedia.com" target="_blank" rel="nofollow">Xiaoying Riley</a>

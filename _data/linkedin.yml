@@ -1,0 +1,40 @@
+# What LinkedIn needs beyond the text of data.yml (About and Experience are copied from the rendered
+# /full/ page). Nothing here is rendered on the site. Not published to LinkedIn yet: it waits for the
+# owner's go.
+#
+# Limits used: headline 220 characters, About 2,600, Experience description 2,000, 100 skills,
+# five "Top skills" shown in About. LinkedIn's own editor shows the live counter when pasting.
+
+# The first ~60 characters are what search results and comments show, so the role goes first.
+headline:
+  recommended: "Python Engineer | Backend | DevOps | FastAPI · Azure · AWS · Terraform · CI/CD | APIs and event-driven automation"
+  alternatives:
+    - "Python Engineer | Backend | DevOps | FastAPI, SQLAlchemy, Azure, AWS, Docker, Terraform"
+    - "Python Backend Engineer (FastAPI · Azure · AWS) | DevOps and infrastructure as code | Open source: panoptic-board"
+    - "Python Engineer | Backend | DevOps"
+
+# "Top skills" block of the About section (five). These are also the first five of the Skills list.
+top_skills:
+  - Python (Programming Language)
+  - FastAPI
+  - Back-End Web Development
+  - Microsoft Azure
+  - CI/CD
+
+# Skills to tag on each position (LinkedIn links skills to the experience where they were used).
+skills_by_position:
+  "Grupo UNACEM": [Python (Programming Language), FastAPI, SQLAlchemy, Microsoft Azure, Azure Functions, Azure DevOps, Terraform, Microsoft Azure SQL, Docker]
+  "Self-employed": [Python (Programming Language), FastAPI, PostgreSQL, Amazon Web Services (AWS), AWS Lambda, GitHub Actions, Docker, Kubernetes, Terraform]
+  "Indra": [Python (Programming Language), Robotic Process Automation (RPA), Selenium, Pandas, Microsoft SQL Server, Docker, Technical Leadership]
+  "Global HITSS": [Technical Leadership, Java, Spring Framework, Oracle WebLogic, PL/SQL, Event-Driven Architecture, Release Management]
+  "MDP Consulting (Claro)": [Java, Spring Framework, Java Message Service (JMS), Oracle WebLogic, PL/SQL]
+  "MDP Consulting (Belmond)": [C#, ASP.NET MVC, Entity Framework, Microsoft SQL Server]
+  "Sanitas Perú EPS": [C#, ASP.NET MVC, NHibernate, PL/SQL, IBM WebSphere MQ, Git]
+  "Cosapi Data": [C#, ASP.NET, WCF, PL/SQL, Technical Support]
+
+# Featured section, in this order (LinkedIn accepts links, documents and posts).
+featured:
+  - { title: "CV (one page)", url: "https://moisesjurad0.github.io/cv/", note: "valid after the repository rename" }
+  - { title: "panoptic-board", url: "https://github.com/moisesjurad0/panoptic-board" }
+  - { title: "Portfolio", url: "https://moisesjurad0.github.io" }
+  - { title: "design&ship", url: "https://github.com/moisesjurad0/design-and-ship" }
