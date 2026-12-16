@@ -64,8 +64,8 @@ experience:
       - "Designed an event-driven pipeline that centralized cement-bag orders: Azure Logic Apps captures each order email and FastAPI on Azure Functions loads it into Azure SQL."
       - Deploy and operate Python services on Azure App Service; built data-extraction tools and automated PDF generation (WeasyPrint).
       # CHANGE C7: Terraform added to this bullet (it was only in the tech line).
-      - Administer Azure DevOps (CI/CD pipelines, releases, approvals) and manage Azure resources as code with Terraform.
-    tech: Python, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Azure DevOps, Docker, Terraform
+      - Administer Azure DevOps (CI/CD pipelines, releases, approvals) and manage Azure resources with Terraform; provisioned the Azure Service Bus infrastructure and handed it over to the team using it.
+    tech: Python, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform
   - role: Python Developer
     company: Self-employed
     dates: Dec 2022 - Dec 2023
