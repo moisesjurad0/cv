@@ -1,0 +1,119 @@
+/* Official one-page CV. Same sheet on screen and on paper (A4). */
+:root {
+  --primary: #0f172a;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --bg-sidebar: #f8fafc;
+  --line: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 12px; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  background: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume-container {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+  display: flex;
+  position: relative;
+}
+
+.sidebar {
+  width: 32%;
+  background: var(--bg-sidebar);
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--line);
+}
+
+.main-content { width: 68%; padding: 2rem; }
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+  margin-bottom: .5rem;
+}
+
+h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 1.5rem 0 .8rem;
+  border-bottom: 2px solid var(--accent-light);
+  padding-bottom: .4rem;
+}
+h2.first { margin-top: 0; }
+.sidebar h2 { border-bottom-color: var(--line); }
+.sidebar h2.first { margin-top: 2rem; }
+
+h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: .2rem;
+}
+
+.tagline { font-size: .95rem; font-weight: 500; color: var(--accent); margin-bottom: 2rem; }
+
+p { font-size: .9rem; line-height: 1.6; margin-bottom: 1rem; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: underline; }
+
+.contact-item { display: flex; align-items: center; margin-bottom: .8rem; font-size: .85rem; }
+.contact-item svg { flex: none; width: 16px; height: 16px; margin-right: 10px; fill: var(--text-muted); }
+.contact-item a { overflow-wrap: anywhere; }
+
+.skill-group { margin-bottom: 1.2rem; }
+.skill-title { font-weight: 600; font-size: .85rem; color: var(--primary); margin-bottom: .4rem; }
+.skill-list { font-size: .85rem; color: var(--text-muted); line-height: 1.4; }
+
+.experience-item { margin-bottom: 1.2rem; }
+.exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
+.company { font-weight: 600; color: var(--primary); font-size: .95rem; margin-bottom: .5rem; }
+.company .via { font-weight: 500; color: var(--text-main); }
+.date { font-size: .85rem; color: var(--text-muted); font-weight: 500; }
+
+ul { list-style: none; }
+li { font-size: .85rem; line-height: 1.5; margin-bottom: .4rem; position: relative; padding-left: 1.2rem; }
+li::before { content: "\2022"; color: var(--accent); font-weight: bold; position: absolute; left: 0; top: 0; }
+
+.tech-stack { font-size: .8rem; color: var(--primary); font-weight: 500; margin-top: .6rem; }
+.other { margin-bottom: 0; }
+.other li { margin-bottom: .3rem; }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff; }
+  body { display: block; padding: 0; }
+  .resume-container {
+    box-shadow: none;
+    width: 210mm;
+    height: 296mm;
+    min-height: 0;
+    break-inside: avoid;
+  }
+  a:hover { color: inherit; text-decoration: none; }
+}

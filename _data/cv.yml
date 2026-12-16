@@ -1,0 +1,87 @@
+# Single source of truth for the official one-page CV (rendered by _layouts/cv.html at /).
+# The detailed LinkedIn-sourced version lives in data.yml and renders at /detailed/.
+
+name: Moises Jurado
+tagline: Python Engineer | Backend | DevOps
+
+contact:
+  - { icon: mail, text: moises003@gmail.com, url: "mailto:moises003@gmail.com", external: false }
+  - { icon: linkedin, text: linkedin.com/in/moisesjurad0, url: "https://www.linkedin.com/in/moisesjurad0", external: true }
+  - { icon: github, text: github.com/moisesjurad0, url: "https://github.com/moisesjurad0", external: true }
+  - { icon: credly, text: credly.com/users/moisesjurad0, url: "https://www.credly.com/users/moisesjurad0", external: true }
+  - { icon: web, text: moisesjurad0.github.io, url: "https://moisesjurad0.github.io", external: true }
+
+skills:
+  - title: Python / Backend
+    items: FastAPI, SQLAlchemy, SQLModel, Pydantic, Uvicorn, Gunicorn, Jinja2, Playwright, Selenium, Requests, Pytest, Pandas, Beautiful Soup, WeasyPrint
+  - title: Cloud (Azure/AWS)
+    items: Azure App Service, Azure Functions, Azure Logic Apps, Terraform, AWS
+  - title: DevOps & CI/CD
+    items: Azure DevOps, Docker, Kubernetes, GitHub Actions, BitBucket Pipelines
+  - title: Databases
+    items: Azure SQL, Microsoft SQL Server, PostgreSQL, Oracle PL/SQL
+  - title: Architecture & API
+    items: REST, Swagger, RFC 9457, Event-Driven Architecture
+
+languages:
+  - { name: Spanish, level: Native }
+  - { name: English, level: Professional }
+
+certifications:
+  - text: Professional Scrum Developer I (PSD I)
+    url: "https://www.credly.com/users/moisesjurad0"
+
+summary: >-
+  I'm Moises, a Python Engineer with a deep focus on Backend Development and Cloud Infrastructure.
+  I specialize in designing scalable APIs and data processes, while leveraging my background in
+  DevOps to ensure seamless and reliable deployments. I am passionate about taking complex
+  architectural challenges and turning them into efficient, production-ready solutions.
+
+experience:
+  - role: Python Developer
+    company: Grupo UNACEM
+    dates: Jan 2024 - Present
+    bullets:
+      - Started at Digicem (later absorbed by Grupo UNACEM) developing robust REST APIs with FastAPI and designing database schemas using SQLAlchemy and SQLModel for the "Inventories" backend, a critical project supporting the flagship "Progresolplus" platform.
+      - Developed an event-driven automation pipeline for cement bag orders, utilizing Azure Logic Apps to capture incoming email events and processing them via FastAPI on Azure Functions, achieving centralized order management in Azure SQL.
+      - Deployed and scaled Python backend applications using Azure App Service, engineered data extraction tools (Requests), and implemented automated PDF generation using WeasyPrint.
+      - Maintained backend processes and oversaw CI/CD pipelines as an Azure DevOps Administrator for various project repositories.
+    tech: Python, FastAPI, SQLAlchemy, Azure SQL, Azure App Service, Azure Functions, Azure Logic Apps, Azure DevOps, Docker, Terraform
+  - role: Python Developer
+    company: Self-employed
+    dates: Dec 2022 - Dec 2023
+    bullets:
+      - Built a comprehensive RESTful API using FastAPI, SQLAlchemy, and PostgreSQL, containerized with Docker, and deployed on Microsoft Azure.
+      - Automated testing and CI/CD pipelines using GitHub Actions to ensure code quality and seamless deployments.
+    tech: Python, FastAPI, PostgreSQL, Docker, GitHub Actions, Microsoft Azure
+  - role: Lean RPA Analyst
+    company: Telefónica
+    via: via Indra
+    dates: Nov 2020 - Aug 2022
+    bullets:
+      - Designed and developed RPA bots and automations for complex telecom claim processes (Osiptel, Indecopi) within the Claims Team.
+      - Acted as the technical lead, overseeing production deployments, monitoring, and troubleshooting.
+    tech: Python, SQL Server, Docker, Kubernetes, Linux
+  - role: Technical Leader & Software Developer
+    company: Claro (América Móvil)
+    via: via Global HITSS / MDP Consulting
+    dates: Oct 2018 - Nov 2020
+    bullets:
+      - Promoted to Technical Leader to guide the team in delivering critical notification features for prepaid clients.
+      - Developed features for the "Automatic Mobile Notifications" engine, generating ~$15 million in monthly revenue.
+      - Implemented real-time notification logic for prepaid recharges, driving high-impact promotional campaigns like "Triple your balance".
+    tech: Java, Spring, Oracle WebLogic, Oracle DB, Linux Scripting
+
+# NEW (not in the printed copy of 2026-12-13): short recent-work block, flagged for review.
+recent:
+  title: Recent Work
+  bullets:
+    - text: "panoptic-board: open-source dashboard (Python, FastAPI, SQLAlchemy) for people who run many AI agents."
+      url: "https://github.com/moisesjurad0/panoptic-board"
+    - text: "Agent-assisted engineering workflows with Claude Code (spec-driven, test-first)."
+
+other_experience:
+  - { role: Software Developer, place: Sanitas Perú EPS, dates: Aug 2016 - Jun 2017 }
+  - { role: Software Developer, place: "Claro (América Móvil) [via Cosapi Data]", dates: Aug 2014 - Aug 2016 }
+  - { role: Software Developer, place: Matzziel Consultores, dates: Oct 2013 - Jun 2014 }
+  - { role: System Assistant, place: METROIL, dates: Mar 2013 - Aug 2013 }
