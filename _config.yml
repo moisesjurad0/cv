@@ -1,12 +1,19 @@
 #Update all the sections by editing the data.yml file inside _data folder.
 
 # Site Settings
-title: Moises Jurado - Resume
+title: Moises Jurado - CV
 url: 'https://moisesjurad0.github.io'
 
-baseurl: '/online-cv'
+baseurl: '/cv'
 
-description: One-page resume of Moises Jurado - Python Engineer, Backend, DevOps
+# Where the full, LinkedIn-sourced version lives (the short one-page CV is the site root).
+# Changing it also needs: the folder name and the two permalinks inside it.
+full_version_path: '/full/'
+
+# Shows the «[dato tuyo: ...]» blocks of data.yml in the full version. Keep it false on the published site.
+show_open_data: false
+
+description: CV of Moises Jurado - Python Engineer, Backend, DevOps
 # Style will be applied only after restarting the build or serve. Just choose one of the options.
 theme_skin: ceramic # blue turquoise green berry orange ceramic teal oceanstale
 chrome_mobile_color: #use hex colors (ex:#1976d2) or leave empty if you don't want a color for chrome mobile searchbar

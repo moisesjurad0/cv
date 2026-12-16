@@ -1,3 +1,22 @@
+# CV of Moises Jurado
+
+Two versions of the same CV, built with Jekyll and served by GitHub Pages:
+
+| Version | URL | Source |
+|---|---|---|
+| One page (A4, the default) | `/cv/` | `_data/cv.yml`, `index.html`, `assets/cv/cv.css` |
+| Full, LinkedIn-sourced | `/cv/full/` | `_data/data.yml` (Orbit theme) |
+
+`_data/linkedin.yml` holds what LinkedIn needs beyond that text: headline options, top skills and the Featured plan.
+
+The one-page version must print as exactly one A4 page. Check it after every edit: build the site and print `/cv/` to PDF.
+
+The address of the full version is set by `full_version_path` in `_config.yml`, the folder `full/` and its two permalinks.
+
+---
+
+The rest of this file is the README of the Orbit theme used by the full version.
+
 <a href="https://jekyll-themes.com">
 <img src="https://img.shields.io/badge/featured%20on-JT-red.svg" height="20" alt="Jekyll Themes Shield" >
 </a>

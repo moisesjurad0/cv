@@ -1,6 +1,6 @@
 // Resolve the print layout URL honouring Jekyll's baseurl.
 // The buttons carry data-print-url="{{ '/print' | relative_url }}" (see _layouts/default.html);
-// a hardcoded "/print" breaks on project sites such as https://<user>.github.io/online-cv/.
+// a hardcoded "/print" breaks on project sites such as https://<user>.github.io/cv/.
 function getPrintURL() {
   const btn = document.querySelector("[data-print-url]");
   const path = (btn && btn.dataset.printUrl) || "print";
