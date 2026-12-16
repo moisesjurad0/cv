@@ -1,0 +1,20 @@
+{% assign skill_groups = site.data.data.skill-groups %}
+{% if skill_groups %}
+<section class="section skills-section">
+  <h2 class="section-title">
+    <span class="fa-stack fa-xs">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-wrench fa-stack-1x fa-inverse"></i>
+    </span>
+    {{ skill_groups.title }}
+  </h2>
+
+  {% for group in skill_groups.groups %}
+  <div class="item">
+    <span class="project-title">{{ group.name }}</span>
+    - <span class="project-tagline">{{ group.items }}</span>
+  </div><!--//item-->
+  {% endfor %}
+
+</section><!--//section-->
+{% endif %}

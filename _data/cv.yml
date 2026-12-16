@@ -1,0 +1,114 @@
+# Single source of truth for the one-page CV (rendered by _layouts/cv.html at /).
+# The full LinkedIn-sourced version lives in data.yml and renders at /full/.
+#
+# Every "CHANGE Cn" comment marks an edit of the 2026-12-16 rewrite, numbered for review.
+
+name: Moises Jurado
+tagline: Python Engineer | Backend | DevOps
+
+contact:
+  - { icon: mail, text: moises003@gmail.com, url: "mailto:moises003@gmail.com", external: false }
+  - { icon: linkedin, text: linkedin.com/in/moisesjurad0, url: "https://www.linkedin.com/in/moisesjurad0", external: true }
+  - { icon: github, text: github.com/moisesjurad0, url: "https://github.com/moisesjurad0", external: true }
+  - { icon: credly, text: credly.com/users/moisesjurad0, url: "https://www.credly.com/users/moisesjurad0", external: true }
+  - { icon: web, text: moisesjurad0.github.io, url: "https://moisesjurad0.github.io", external: true }
+  # CHANGE C1: location and time zone, for remote and international roles.
+  - { icon: pin, text: "Peru (UTC-5) · Remote" }
+
+# CHANGE C2: skills regrouped. Dropped low-signal libraries (Uvicorn, Gunicorn, Jinja2, Requests,
+# Beautiful Soup); added what the 2023-2026 repositories show.
+skills:
+  - title: Python / Backend
+    items: FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Pandas, WeasyPrint
+  - title: Cloud (Azure / AWS)
+    items: Azure App Service, Functions, Logic Apps, Key Vault, Service Bus · AWS Lambda, API Gateway, DynamoDB, SAM · Terraform
+  - title: DevOps & CI/CD
+    items: Azure DevOps, GitHub Actions, Docker, Kubernetes, Helm, Argo CD
+  - title: Databases
+    items: PostgreSQL, Azure SQL, SQL Server, Oracle PL/SQL, SQLite
+  - title: Architecture & API
+    items: REST, OpenAPI, RFC 9457, Event-Driven, Hexagonal Architecture, CQRS, TDD
+  # CHANGE C3: new group.
+  - title: AI-Assisted Engineering
+    items: Claude Code and Agent SDK (multi-agent, hooks, plugins), Azure AI Foundry, MCP servers
+
+languages:
+  - { name: Spanish, level: Native }
+  - { name: English, level: Professional }
+
+certifications:
+  - text: Professional Scrum Developer I (PSD I)
+    url: "https://www.credly.com/badges/f7f1e6b9-8647-40b6-ba52-098d20e9b77e"
+  - text: "Microsoft Certified: Azure Fundamentals (AZ-900)"
+    url: "https://www.credly.com/badges/bb220481-e07d-407f-8585-219bb54c4135"
+
+# CHANGE C4: education was missing from the one-page CV.
+education:
+  - { degree: Systems Analyst, place: Universidad de Piura, dates: 2007 - 2009 }
+
+# CHANGE C5: summary rewritten (years of experience first, no "passionate", what I own).
+summary: >-
+  Python backend engineer with 13+ years in software, the last six shipping Python to production.
+  I design REST APIs and event-driven automation on Azure and AWS, and I own the path to production:
+  CI/CD, containers and infrastructure as code. I also build open-source tooling for teams that
+  work with AI coding agents.
+
+# CHANGE C6: every bullet rewritten to start with a strong verb and end on the outcome.
+experience:
+  - role: Python Developer
+    company: Grupo UNACEM
+    via: joined via Digicem
+    dates: Jan 2024 - Present
+    bullets:
+      - Built the REST APIs and database schemas (FastAPI, SQLAlchemy, SQLModel) of the Inventories backend behind the flagship Progresolplus platform.
+      - "Designed an event-driven pipeline that centralized cement-bag orders: Azure Logic Apps captures each order email and FastAPI on Azure Functions loads it into Azure SQL."
+      - Deploy and operate Python services on Azure App Service; built data-extraction tools and automated PDF generation (WeasyPrint).
+      # CHANGE C7: Terraform added to this bullet (it was only in the tech line).
+      - Administer Azure DevOps (CI/CD pipelines, releases, approvals) and manage Azure resources with Terraform; provisioned Azure Service Bus and handed it over to the team using it.
+      - Work with Azure AI Foundry hosted agents (state kept in Foundry) and the Claude Agent SDK.
+    tech: Python, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform
+  - role: Python Developer
+    company: Self-employed
+    dates: Dec 2022 - Dec 2023
+    bullets:
+      - Built a REST API with FastAPI, SQLAlchemy and PostgreSQL, containerized with Docker and deployed on Microsoft Azure.
+      # CHANGE C8: new bullet, from the public repository scraper.quiz01.py.aws.serverless.
+      - Shipped a serverless API on AWS (FastAPI on Lambda, API Gateway, DynamoDB) with AWS SAM, deployed from GitHub Actions behind a SonarCloud quality gate.
+    tech: Python, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS SAM, Terraform, Kubernetes, Argo CD
+  - role: Lean RPA Analyst
+    company: Telefónica
+    via: via Indra
+    dates: Nov 2020 - Aug 2022
+    bullets:
+      - Built Python RPA bots that automated complex telecom claim processes (Osiptel, Indecopi) for the Claims team.
+      - "Technical lead: owned production deployments, monitoring and troubleshooting, and trained the team in DevOps practices."
+    tech: Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Linux
+  - role: Technical Leader & Software Developer
+    company: Claro (América Móvil)
+    via: via Global HITSS / MDP Consulting
+    dates: Oct 2018 - Nov 2020
+    bullets:
+      - Promoted to Technical Leader after one year; led the team delivering real-time notification features for prepaid customers.
+      - Developed features for the Automatic Mobile Notifications engine, which generated about US$15M in monthly revenue.
+      - Implemented recharge notifications behind campaigns such as "Triple your balance".
+    tech: Java, Spring, JMS, Oracle WebLogic, Oracle Database, Linux scripting
+
+# CHANGE C9: block renamed and extended with the second open-source project.
+recent:
+  title: Open Source & Recent Work
+  bullets:
+    - label: panoptic-board
+      url: "https://github.com/moisesjurad0/panoptic-board"
+      text: "open-source dashboard for people who run many AI agents (FastAPI, SQLAlchemy, SQLite, MCP server; hexagonal core, 560+ tests)."
+    - label: design&ship
+      url: "https://github.com/moisesjurad0/design-and-ship"
+      text: "open-source Claude Code plugin for infrastructure changes: measure, design, get approval, execute once."
+    - text: "Daily work with Claude Code: multi-agent orchestration, hooks, test-first delivery."
+
+other_experience:
+  # CHANGE C10: Belmond added. Without it the page shows no work between Jun 2017 and Oct 2018.
+  - { role: Software Developer, place: "Belmond [via MDP Consulting]", dates: Apr 2018 - Oct 2018 }
+  - { role: Software Developer, place: Sanitas Perú EPS, dates: Aug 2016 - Jun 2017 }
+  - { role: Software Developer, place: "Claro (América Móvil) [via Cosapi Data]", dates: Aug 2014 - Aug 2016 }
+  - { role: Software Developer, place: Matzziel Consultores, dates: Oct 2013 - Jun 2014 }
+  - { role: System Assistant, place: METROIL, dates: Mar 2013 - Aug 2013 }

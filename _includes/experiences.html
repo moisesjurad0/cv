@@ -29,6 +29,14 @@
     </div><!--//details-->
     {% endif %}
 
+    {% comment %} Facts only the owner knows. Off by default so a placeholder is never published. {% endcomment %}
+    {% if site.show_open_data and experience.open_data %}
+    <div class="details open-data" style="border-left:3px solid #d97706;padding-left:.8rem;color:#92400e">
+      <p><strong>Open data, to fill before publishing</strong></p>
+      <ul>{% for d in experience.open_data %}<li>«[dato tuyo: {{ d | escape }}]»</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
   </div><!--//item-->
   {% endfor %}
 
