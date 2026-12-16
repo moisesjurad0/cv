@@ -105,10 +105,13 @@ experiences:
         - Deploy and operate Python backend applications on Azure App Service.
         - Built data-extraction tools with Requests and Beautiful Soup, and automated PDF generation with WeasyPrint.
         - Administer Azure DevOps for the project repositories: CI/CD pipelines, releases and approvals.
-        - Manage Azure resources as code with Terraform: role assignments, Service Bus, Storage and backup policies, with secrets in Azure Key Vault.
+        - Manage Azure resources as code with Terraform: role assignments, Storage and backup policies, with secrets in Azure Key Vault.
+        - Provisioned and configured the Azure Service Bus messaging infrastructure with Terraform and handed it over to a teammate who built on it; I know how it works.
+        - Work with Azure AI Foundry: hosted agents, with agent state (threads) persisted in Foundry.
+        - Work with the Claude Agent SDK (formerly the Claude Code SDK) to build agents.
         - Keep architecture and decisions documented as code with Markdown, Mermaid and Marp.
 
-        Stack: Python, FastAPI, SQLAlchemy, SQLModel, Requests, Beautiful Soup, WeasyPrint, Azure SQL, Azure App Service, Azure Functions, Azure Logic Apps, Azure Key Vault, Azure DevOps, Terraform, Docker, Docker Compose.
+        Stack: Python, FastAPI, SQLAlchemy, SQLModel, Requests, Beautiful Soup, WeasyPrint, Azure SQL, Azure App Service, Azure Functions, Azure Logic Apps, Azure Key Vault, Azure Service Bus, Azure AI Foundry, Claude Agent SDK, Azure DevOps, Terraform, Docker, Docker Compose.
 
         Process: Agile, Scrum.
       open_data:
@@ -281,7 +284,7 @@ skill-groups:
     - name: Python and backend
       items: Python, FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Scrapy, Pandas, Requests, Beautiful Soup, WeasyPrint, REST APIs, OpenAPI, RFC 9457
     - name: Cloud
-      items: Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL), Amazon Web Services (Lambda, API Gateway, DynamoDB, SAM, CloudFormation, ECS, EC2)
+      items: Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL, AI Foundry), Amazon Web Services (Lambda, API Gateway, DynamoDB, SAM, CloudFormation, ECS, EC2)
     - name: DevOps and infrastructure as code
       items: Azure DevOps, GitHub Actions, Bitbucket Pipelines, CI/CD, Docker, Docker Compose, Kubernetes, Helm, Argo CD, Terraform, SonarCloud
     - name: Databases
@@ -289,7 +292,7 @@ skill-groups:
     - name: Architecture and practices
       items: Event-Driven Architecture, Hexagonal Architecture, Clean Architecture, CQRS, Test-Driven Development, Scrum
     - name: AI-assisted engineering
-      items: Claude Code (multi-agent orchestration, hooks, plugins), Model Context Protocol (MCP) servers
+      items: Claude Code and Claude Agent SDK (multi-agent orchestration, hooks, plugins), Azure AI Foundry agents (hosted agents, agent state), Model Context Protocol (MCP) servers
     - name: Earlier stack
       items: Java, Spring, JMS, Oracle WebLogic, Oracle Service Bus, C#, ASP.NET MVC, WCF, Entity Framework, NHibernate, Blue Prism
 
