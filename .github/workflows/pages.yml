@@ -1,0 +1,51 @@
+name: Build and deploy the CV
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "0 11 * * *"   # 06:00 Lima (UTC-5): expired documented links drop out of the site
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tools/requirements.txt
+      - name: Run tests
+        run: python -m pytest tools/tests -q
+      - name: Build documented CV links
+        env:
+          CV_DOC_MASTER_KEY: ${{ secrets.CV_DOC_MASTER_KEY }}
+        run: python -I tools/cvdoc.py build --site _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
