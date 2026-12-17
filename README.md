@@ -31,6 +31,8 @@ Commit only `documentado/*.enc`; keep plaintext documents out of the repo (`docu
 
 Expiry: `vence` is inclusive, in Lima time (UTC-5). The workflow (`.github/workflows/pages.yml`) runs on every push to `master`, daily at 06:00 Lima and on demand; it builds Jekyll, runs `cvdoc.py build` and deploys. Expired and revoked links are simply not generated, so their URLs return 404, and `404.html` shows the message and redirects to the short CV after about 8 seconds. Run `link prune` to also delete expired entries from `links.enc`. After `link add` or `link revoke`, commit and push to publish the change.
 
+Settings (once): the workflow reads `CV_DOC_MASTER_KEY` from the `github-pages` environment (Settings > Environments > github-pages > Environment secrets), with deployment branches limited to `master`, so a run from another branch cannot read it. Pages source must be "GitHub Actions". A `keepalive` job re-enables the workflow on each scheduled run so GitHub's 60-day inactivity pause on schedules never starts.
+
 Tests: `python -m pytest tools/tests -q` (needs Node for the WebCrypto cross-check).
 
 ## Credits
