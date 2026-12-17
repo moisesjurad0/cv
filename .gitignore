@@ -4,6 +4,10 @@ _site/
 .jekyll-metadata
 .jekyll-cache
 
+# Secrets
+.env
+.env.*
+
 # Documented CV: only the encrypted store is committed. Keep plaintext documents here.
 documentado/plain/
 documentado/*.html

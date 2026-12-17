@@ -108,7 +108,7 @@ def doc_add(store, master, path, name=None):
     path = Path(path)
     docs = load_docs(store, master)
     doc = {"id": secrets.token_urlsafe(6), "name": name or path.stem,
-           "html": _file_to_html(path), "added": dt.date.today().isoformat()}
+           "html": _file_to_html(path), "added": today_lima().isoformat()}
     docs.append(doc)
     _save(store, "docs.enc", master, docs)
     return doc
