@@ -3,3 +3,13 @@ _site/
 .sass-cache/
 .jekyll-metadata
 .jekyll-cache
+
+# Documented CV: only the encrypted store is committed. Keep plaintext documents here.
+documentado/plain/
+documentado/*.html
+documentado/*.pdf
+documentado/*.png
+documentado/*.jpg
+documentado/*.jpeg
+__pycache__/
+.pytest_cache/

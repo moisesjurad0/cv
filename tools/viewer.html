@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=794">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>CV documentado</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<div id="loading">Descifrando el CV documentado&hellip;</div>
+<div id="toolbar" hidden><button type="button" onclick="window.print()">Imprimir</button></div>
+<div id="doc"></div>
+<div id="dead-link" hidden data-redirect="@@REDIRECT@@" data-seconds="8">
+  <p class="dead-message">@@MESSAGE@@</p>
+  <div class="dead-bar" role="progressbar" aria-label="Redireccionando"><div class="dead-bar-fill"></div></div>
+  <p class="dead-sub">Redireccionando al CV en <span class="dead-count">8</span> s&hellip; <a href="@@REDIRECT@@">Ir ahora</a></p>
+</div>
+<script id="payload" type="text/plain">@@PAYLOAD@@</script>
+<script>
+@@DEADLINK_JS@@
+</script>
+<script>
+@@VIEWER_JS@@
+</script>
+</body>
+</html>
