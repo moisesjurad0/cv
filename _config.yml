@@ -36,3 +36,13 @@ compress_html: # - http://jch.penibelst.de/
 port: 4000
 host: 0.0.0.0
 safe: false
+
+# Not part of the site: tooling and the encrypted store (the pipeline builds /d/ from them).
+exclude:
+  - tools
+  - documentado
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml
+  - node_modules
+  - vendor

@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>404</title>
+<link rel="stylesheet" href="{{ '/assets/cv/deadlink.css' | relative_url }}">
+</head>
+<body>
+<div id="plain-404">
+  <h1>404</h1>
+  <p>File not found. <a href="{{ '/' | relative_url }}">Go to the CV</a></p>
+</div>
+<div id="dead-link" hidden data-redirect="https://moisesjurad0.github.io/cv/" data-seconds="8">
+  <p class="dead-message">No se pudo validar el enlace de seguridad para acceder al CV documentado de moisesjurad0.</p>
+  <div class="dead-bar" role="progressbar" aria-label="Redireccionando"><div class="dead-bar-fill"></div></div>
+  <p class="dead-sub">Redireccionando al CV en <span class="dead-count">8</span> s&hellip; <a href="https://moisesjurad0.github.io/cv/">Ir ahora</a></p>
+</div>
+<script src="{{ '/assets/cv/deadlink.js' | relative_url }}"></script>
+</body>
+</html>
