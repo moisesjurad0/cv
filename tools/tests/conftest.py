@@ -23,7 +23,7 @@ def master():
 
 @pytest.fixture
 def fake_site(tmp_path):
-    """A minimal Jekyll output: the short CV, its css and the dead-link assets."""
+    """A minimal Jekyll output: the short CV, its theme and css and the dead-link assets."""
     site = tmp_path / "site"
     (site / "assets" / "cv").mkdir(parents=True)
     (site / "index.html").write_text(
@@ -31,7 +31,7 @@ def fake_site(tmp_path):
         f"<main class=\"resume-container\"><h1>{SHORT_MARKER}</h1></main></body></html>",
         encoding="utf-8",
     )
-    for name in ("cv.css", "deadlink.css", "deadlink.js"):
+    for name in ("theme.css", "cv.css", "deadlink.css", "deadlink.js"):
         src = REPO / "assets" / "cv" / name
         text = src.read_text(encoding="utf-8") if src.exists() else "/* stub */"
         (site / "assets" / "cv" / name).write_text(text, encoding="utf-8")

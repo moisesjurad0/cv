@@ -190,13 +190,14 @@ def _short_cv_main(site):
 def _documented_html(main, docs):
     parts = [main]
     for d in docs:
-        parts.append(f'<section class="doc-page">{d["html"]}</section>')
+        # `paper`: attachments keep the light colours in both themes (see assets/cv/theme.css).
+        parts.append(f'<section class="doc-page paper">{d["html"]}</section>')
     return "\n".join(parts)
 
 
 def _shell(site, payload_b64, redirect):
     template = (HERE / "viewer.html").read_text(encoding="utf-8")
-    css = "\n".join(_read(site, f"assets/cv/{n}") for n in ("cv.css", "deadlink.css"))
+    css = "\n".join(_read(site, f"assets/cv/{n}") for n in ("theme.css", "cv.css", "deadlink.css"))
     css += "\n" + (HERE / "viewer.css").read_text(encoding="utf-8")
     scripts = {
         "@@CSS@@": css,

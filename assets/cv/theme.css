@@ -1,0 +1,37 @@
+/* Colours of the one-page CV, the documented-CV viewer and the 404 page.
+   Light is the default, for screen and paper. Dark follows the system on screens only:
+   paper is not `screen`, so a print or a PDF never gets the dark set. */
+:root, .paper {
+  color-scheme: light;
+  --primary: #0f172a;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --bg-page: #e2e8f0;
+  --bg-sheet: #fff;
+  --bg-sidebar: #f8fafc;
+  --line: #e2e8f0;
+  --shadow-sheet: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+  --shadow-pill: 0 2px 8px rgba(0,0,0,.18);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --primary: #f1f5f9;
+    --accent: #7fb2ff;
+    --accent-light: #1e2f4d;
+    --text-main: #cbd5e1;
+    --text-muted: #94a3b8;
+    --bg-page: #060b16;
+    --bg-sheet: #0f172a;
+    --bg-sidebar: #162033;
+    --line: #2a3850;
+    --shadow-sheet: 0 0 0 1px #2a3850, 0 20px 25px -5px rgba(0,0,0,.6);
+    --shadow-pill: 0 2px 8px rgba(0,0,0,.5);
+  }
+}
+
+/* White paper in both themes: scans and diplomas whose colours we do not control. */
+.paper { background: var(--bg-sheet); color: var(--text-main); }
