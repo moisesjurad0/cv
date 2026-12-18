@@ -1,27 +1,18 @@
 ---
-layout: print
+layout: null
 permalink: /full/print
 ---
-
-
-{% include career-profile.html %}
-
-{% unless site.data.data.sidebar.education %}
-  {% include education.html %}
-{% endunless %}
-
-{% include experiences.html %}
-
-{% include certifications.html %}
-
-{% include projects.html %}
-
-{% include oss-contributions.html %}
-
-{% include publications.html %}
-
-{% include recommendations.html %}
-
-{% include skill-groups.html %}
-
-{% include skills.html %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moved to the LinkedIn version</title>
+<link rel="canonical" href="{{ site.full_version_path | append: 'print' | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ site.full_version_path | append: 'print' | relative_url }}">
+<meta name="robots" content="noindex">
+<script>location.replace("{{ site.full_version_path | append: 'print' | relative_url }}" + location.search + location.hash);</script>
+</head>
+<body>
+<p>This page moved to <a href="{{ site.full_version_path | append: 'print' | relative_url }}">{{ site.full_version_path | append: 'print' | absolute_url }}</a>.</p>
+</body>
+</html>

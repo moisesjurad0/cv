@@ -1,13 +1,4 @@
-/* Official one-page CV. Same sheet on screen and on paper (A4). */
-:root {
-  --primary: #0f172a;
-  --accent: #2563eb;
-  --accent-light: #eff6ff;
-  --text-main: #334155;
-  --text-muted: #64748b;
-  --bg-sidebar: #f8fafc;
-  --line: #e2e8f0;
-}
+/* Official one-page CV. Same sheet on screen and on paper (A4). Colours: theme.css. */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -16,7 +7,7 @@ html { font-size: 12px; }
 body {
   font-family: 'Inter', sans-serif;
   color: var(--text-main);
-  background: #e2e8f0;
+  background: var(--bg-page);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,8 +19,8 @@ body {
 .resume-container {
   width: 210mm;
   min-height: 297mm;
-  background: #fff;
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+  background: var(--bg-sheet);
+  box-shadow: var(--shadow-sheet);
   display: flex;
   position: relative;
 }
@@ -104,15 +95,58 @@ li::before { content: "\2022"; color: var(--accent); font-weight: bold; position
 .other { margin-bottom: 0; }
 .other li { margin-bottom: .3rem; }
 
-/* Link to the full version: on screen only, never on paper. */
-.screen-only { width: 210mm; text-align: right; font-size: .95rem; margin-bottom: .8rem; }
-.screen-only a { color: var(--accent); font-weight: 500; }
 a.project { font-weight: 600; color: var(--primary); }
+
+/* Switch to the other version: a pill in the bottom-right margin, on screen only, never on paper.
+   Sizes are fixed pixels on purpose: the pill must not grow with the window. */
+.version-nav { width: 210mm; }
+.version-switch {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-sheet);
+  color: var(--accent);
+  font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  box-shadow: var(--shadow-pill);
+}
+.version-switch svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+.version-switch:hover { border-color: var(--accent); text-decoration: none; }
+.version-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 940-1199px: the margin beside the sheet only holds a circle. The label stays for screen readers. */
+@media screen and (max-width: 1199px) {
+  .version-switch { width: 36px; padding: 0; justify-content: center; }
+  .version-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Below 940px no margin is left: the pill stops floating and sits under the sheet, label back. */
+@media screen and (max-width: 939px) {
+  .version-nav { width: 210mm; display: flex; justify-content: flex-end; margin-top: 14px; }
+  .version-switch { position: static; width: auto; padding: 0 14px 0 12px; }
+  .version-switch-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+
+/* Phones show the 794px sheet at about half size: a bigger pill keeps a finger-sized target. */
+@media screen and (max-width: 939px) and (pointer: coarse) {
+  .version-nav { padding-right: 24px; }
+  .version-switch { height: 88px; gap: 18px; padding: 0 34px 0 28px; font-size: 30px; }
+  .version-switch svg { width: 36px; height: 36px; }
+}
 
 @page { size: A4; margin: 0; }
 
 @media print {
-  .screen-only { display: none; }
+  .version-nav, .version-switch { display: none; }
   html, body { background: #fff; }
   body { display: block; padding: 0; }
   .resume-container {

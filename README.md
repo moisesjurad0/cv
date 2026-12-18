@@ -5,13 +5,17 @@ Two versions of the same CV, built with Jekyll and served by GitHub Pages:
 | Version | URL | Source |
 |---|---|---|
 | One page (A4, the default) | `/cv/` | `_data/cv.yml`, `index.html`, `assets/cv/cv.css` |
-| Full, LinkedIn-sourced | `/cv/full/` | `_data/data.yml` (Orbit theme) |
+| Full, LinkedIn-sourced | `/cv/linkedin-version/` | `_data/data.yml` (Orbit theme) |
 
 `_data/linkedin.yml` holds what LinkedIn needs beyond that text: headline options, top skills and the Featured plan.
 
 The one-page version must print as exactly one A4 page. Check it after every edit: build the site and print `/cv/` to PDF.
 
-The address of the full version is set by `full_version_path` in `_config.yml`, the folder `full/` and its two permalinks.
+Colours live in `assets/cv/theme.css`: a light set for screen and paper, and a dark set inside `@media screen and (prefers-color-scheme: dark)`. The one-page CV, the documented CV and the 404 page follow the system theme, and a print or a PDF always comes out white, because paper is not `screen`. `cv.css`, `deadlink.css` and `tools/viewer.css` use only those variables (a test fails on any other colour, and on any text below 4.5 contrast). Supporting documents carry the class `paper` and stay white in both themes. The full version (Orbit) is not themed yet.
+
+The two versions link to each other with a pill fixed at the bottom-right (`.version-switch`), hidden on paper. On the one-page CV it shows icon and label from 1200 px of window width, only the icon from 940 px, and below that it stops floating and sits under the sheet, since no margin is left to hold it. The full version has the same pill, "One-page CV", with its own widths in `_sass/_base.scss`.
+
+The address of the full version is set by `full_version_path` in `_config.yml`, the folder `linkedin-version/` and its two permalinks. Its first address still works: the two pages in the folder `full` redirect `/cv/full/` and `/cv/full/print` to the new one with a meta refresh, a canonical link and `location.replace` (GitHub Pages cannot answer with a 301).
 
 ## Documented CV (private links)
 

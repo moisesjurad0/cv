@@ -363,3 +363,90 @@ p {
     margin-right: 5px;
   }
 }
+
+/* Back to the one-page CV: the same pill as assets/cv/cv.css, with this page's widths (1000px wrapper).
+   Light colours are fixed here because this theme is not dark-aware. Temporary until the LinkedIn redesign. */
+.version-nav {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.version-switch {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #2563eb;
+  font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.version-switch svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.version-switch:hover,
+.version-switch:focus {
+  color: #2563eb;
+  border-color: #2563eb;
+  text-decoration: none;
+}
+
+.version-switch:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 1150-1359px: the margin beside the page only holds a circle. The label stays for screen readers. */
+@media screen and (max-width: 1359px) {
+  .version-switch {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .version-switch-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Below 1150px no margin is left: the pill stops floating and sits under the page, label back. */
+@media screen and (max-width: 1149px) {
+  .version-nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+    padding-right: 16px;
+  }
+
+  .version-switch {
+    position: static;
+    width: auto;
+    padding: 0 14px 0 12px;
+  }
+
+  .version-switch-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
