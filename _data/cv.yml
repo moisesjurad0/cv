@@ -1,5 +1,5 @@
 # Single source of truth for the one-page CV (rendered by _layouts/cv.html at /).
-# The full LinkedIn-sourced version lives in data.yml and renders at /full/.
+# The full LinkedIn-sourced version lives in data.yml and renders at /linkedin-version/.
 #
 # Every "CHANGE Cn" comment marks an edit of the 2026-12-16 rewrite, numbered for review.
 

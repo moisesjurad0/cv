@@ -1,5 +1,5 @@
 # What LinkedIn needs beyond the text of data.yml (About and Experience are copied from the rendered
-# /full/ page). Nothing here is rendered on the site. Not published to LinkedIn yet: it waits for the
+# /linkedin-version/ page). Nothing here is rendered on the site. Not published to LinkedIn yet: it waits for the
 # owner's go.
 #
 # Limits used: headline 220 characters, About 2,600, Experience description 2,000, 100 skills,

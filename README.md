@@ -5,7 +5,7 @@ Two versions of the same CV, built with Jekyll and served by GitHub Pages:
 | Version | URL | Source |
 |---|---|---|
 | One page (A4, the default) | `/cv/` | `_data/cv.yml`, `index.html`, `assets/cv/cv.css` |
-| Full, LinkedIn-sourced | `/cv/full/` | `_data/data.yml` (Orbit theme) |
+| Full, LinkedIn-sourced | `/cv/linkedin-version/` | `_data/data.yml` (Orbit theme) |
 
 `_data/linkedin.yml` holds what LinkedIn needs beyond that text: headline options, top skills and the Featured plan.
 
@@ -15,7 +15,7 @@ Colours live in `assets/cv/theme.css`: a light set for screen and paper, and a d
 
 The two versions link to each other with a pill fixed at the bottom-right (`.version-switch`), hidden on paper. On the one-page CV it shows icon and label from 1200 px of window width, only the icon from 940 px, and below that it stops floating and sits under the sheet, since no margin is left to hold it. The full version has the same pill, "One-page CV", with its own widths in `_sass/_base.scss`.
 
-The address of the full version is set by `full_version_path` in `_config.yml`, the folder `full/` and its two permalinks.
+The address of the full version is set by `full_version_path` in `_config.yml`, the folder `linkedin-version/` and its two permalinks. Its first address still works: the two pages in the folder `full` redirect `/cv/full/` and `/cv/full/print` to the new one with a meta refresh, a canonical link and `location.replace` (GitHub Pages cannot answer with a 301).
 
 ## Documented CV (private links)
 

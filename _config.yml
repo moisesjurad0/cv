@@ -8,7 +8,8 @@ baseurl: '/cv'
 
 # Where the full, LinkedIn-sourced version lives (the short one-page CV is the site root).
 # Changing it also needs: the folder name and the two permalinks inside it.
-full_version_path: '/full/'
+# Its first address is kept alive by the two redirect pages in the folder full (they read this value).
+full_version_path: '/linkedin-version/'
 
 # Shows the «[dato tuyo: ...]» blocks of data.yml in the full version. Keep it false on the published site.
 show_open_data: false
