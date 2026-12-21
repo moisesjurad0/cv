@@ -1,0 +1,162 @@
+name: Build, check and publish the CV
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  schedule:
+    - cron: "0 11 * * *"   # 06:00 Lima (UTC-5): expired documented links drop out of the site
+    - cron: "0 12 * * 1"   # Mondays 07:00 Lima: external link check (warns, never blocks)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # No secrets, no environment: safe for pull requests from anywhere.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tools/requirements.txt
+      - name: Data check (schema, limits, references of the one-page CV)
+        run: python -I tools/check_profile.py
+      - name: Tests
+        run: python -m pytest tools/tests -q
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Build the site with the path GitHub reports
+        run: |
+          printf 'build_commit: "%s"\nrelease: "%s"\n' "${{ github.sha }}" "${{ github.ref_name }}" > _build.yml
+          bundle exec jekyll build --config _config.yml,_build.yml --baseurl "${{ steps.pages.outputs.base_path }}" --destination _site
+      - name: Internal links
+        run: >
+          bundle exec htmlproofer ./_site --disable-external --no-enforce-https
+          --swap-urls "^${{ steps.pages.outputs.base_path }}/:/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+
+  # Only main: the key of the documented CV lives in the github-pages environment, limited to main.
+  package:
+    if: github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tools/requirements.txt
+      - name: Build the documented CV links
+        env:
+          CV_DOC_MASTER_KEY: ${{ secrets.CV_DOC_MASTER_KEY }}
+        run: python -I tools/cvdoc.py build --site _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # A 200 alone proves nothing (a cached old page answers 200): every page must carry this commit's marker.
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe the five public pages
+        run: |
+          set -eu
+          base="${{ needs.deploy.outputs.page_url }}"
+          base="${base%/}"
+          for path in "" linkedin-version/ linkedin-version/print full/ full/print; do
+            ok=""
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              if curl -fsS "$base/$path" | grep -q 'name="build-commit" content="${{ github.sha }}"'; then ok=1; break; fi
+              sleep 30
+            done
+            [ -n "$ok" ] || { echo "no marker ${{ github.sha }} at $base/$path"; exit 1; }
+            echo "ok $base/$path"
+          done
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Pack the site with its SHA-256
+        run: |
+          sudo apt-get install -y p7zip-full
+          7z a -t7z "cv-site-${{ github.ref_name }}.7z" ./site/.
+          sha256sum "cv-site-${{ github.ref_name }}.7z" > "cv-site-${{ github.ref_name }}.7z.sha256"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" "cv-site-${{ github.ref_name }}.7z" "cv-site-${{ github.ref_name }}.7z.sha256"
+          --repo "${{ github.repository }}" --generate-release-notes --title "${{ github.ref_name }}"
+
+  # Warns, does not block: LinkedIn answers 999 to programs, so that domain is left out of the check.
+  external-links:
+    if: github.event.schedule == '0 12 * * 1'
+    needs: check
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: >
+          bundle exec htmlproofer ./_site --no-enforce-https --only-4xx
+          --ignore-urls "/linkedin\.com/,/fonts\.g(oogleapis|static)\.com/"
+
+  # GitHub disables scheduled workflows in public repos after 60 days without repo activity.
+  # Re-enabling this workflow through the API resets that timer: no commits, no secrets,
+  # and only this job gets `actions: write`.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site.yml/enable"

@@ -75,7 +75,15 @@ def test_no_reference_to_the_old_address_is_left():
     assert hits == []
 
 
-def test_the_footer_carries_the_owner_and_the_build_marker(pages):
-    for permalink in ("/", "/linkedin-version/"):
-        assert '<meta name="build-commit"' in pages[permalink], permalink
+def test_the_footer_carries_the_owner_and_the_release(pages):
     assert "\u00a9 Moises Jurado" in pages["/linkedin-version/"]
+
+
+def test_every_public_page_carries_the_commit_marker_the_smoke_test_reads(pages):
+    for permalink in ("/", "/linkedin-version/", "/linkedin-version/print", "/full/", "/full/print"):
+        assert '<meta name="build-commit" content="dev">' in pages[permalink], permalink
+
+
+def test_the_marker_is_the_configured_commit():
+    pages = jekyll_lite.build(REPO, config={"build_commit": "abc1234"})
+    assert all('<meta name="build-commit" content="abc1234">' in pages[p] for p in ("/", "/full/", "/linkedin-version/"))
