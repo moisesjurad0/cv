@@ -70,3 +70,20 @@ def test_data_can_be_replaced_before_building(tmp_path):
 def test_files_without_front_matter_are_not_pages(tmp_path):
     root = _site(tmp_path, {"README.md": "# readme", "_includes/x.html": "x", "b.html": "---\npermalink: /b/\n---\nb"})
     assert list(jekyll_lite.build(root)) == ["/b/"]
+
+
+def test_include_parameters_do_not_leak_into_the_next_include(tmp_path):
+    root = _site(tmp_path, {
+        "_includes/row.html": "[{% if include.extra %}{{ include.extra }}{% else %}none{% endif %}]",
+        "a.html": "---\nlayout: null\npermalink: /a/\n---\n{% include row.html extra=\"x\" %}{% include row.html %}",
+    })
+    assert jekyll_lite.build(root)["/a/"] == "[x][none]"
+
+
+def test_an_include_can_call_another_include_with_its_own_parameters(tmp_path):
+    root = _site(tmp_path, {
+        "_includes/inner.html": "<{{ include.v }}>",
+        "_includes/outer.html": "{% include inner.html v=include.a %}-{% include inner.html v=include.b %}",
+        "a.html": "---\nlayout: null\npermalink: /a/\n---\n{% include outer.html a=\"1\" b=\"2\" %}",
+    })
+    assert jekyll_lite.build(root)["/a/"] == "<1>-<2>"

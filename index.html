@@ -1,0 +1,139 @@
+---
+layout: cv
+permalink: /
+---
+{%- comment -%}
+  The one-page CV. Every block is looked up by id in site.data.profile (the long data); a block's `short:` override
+  wins when it has one, and the long text is used when it does not. The long data never reads this page's file.
+{%- endcomment -%}
+{%- assign cv = site.data.cv -%}
+{%- assign p = site.data.profile -%}
+<main class="resume-container">
+  <aside class="sidebar">
+    <h1>{{ p.intro.first_name }} {{ p.intro.last_name }}</h1>
+    <div class="tagline">{{ p.intro.short.headline | default: p.intro.headline }}</div>
+
+    <div class="contact-info">
+      {%- for c in cv.contact %}
+      {%- assign c_text = c.text -%}
+      {%- assign c_url = c.url -%}
+      {%- assign c_external = c.external -%}
+      {%- case c.from %}
+      {%- when 'email' %}{% assign c_text = p.intro.contact.email %}{% capture c_url %}mailto:{{ p.intro.contact.email }}{% endcapture %}{% assign c_external = false %}
+      {%- when 'linkedin' %}{% capture c_text %}linkedin.com/in/{{ p.intro.contact.linkedin }}{% endcapture %}{% capture c_url %}https://www.linkedin.com/in/{{ p.intro.contact.linkedin }}{% endcapture %}{% assign c_external = true %}
+      {%- when 'github' %}{% capture c_text %}github.com/{{ p.intro.contact.github }}{% endcapture %}{% capture c_url %}https://github.com/{{ p.intro.contact.github }}{% endcapture %}{% assign c_external = true %}
+      {%- when 'website' %}{% assign c_text = p.intro.contact.website %}{% capture c_url %}https://{{ p.intro.contact.website }}{% endcapture %}{% assign c_external = true %}
+      {%- endcase %}
+      <div class="contact-item">
+        {%- include cv_contact_icon.html icon=c.icon %}
+        {%- if c_url %}
+        <a href="{{ c_url }}"{% if c_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ c_text }}</a>
+        {%- else %}
+        <span>{{ c_text }}</span>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+
+    <h2 class="first">Core Skills</h2>
+    {%- for ref in cv.skills %}
+    {%- assign g = p.skill_groups | where: "id", ref | first %}
+    <div class="skill-group">
+      <div class="skill-title">{{ g.short.name | default: g.name | escape }}</div>
+      <div class="skill-list">{{ g.short.items | default: g.items | escape }}</div>
+    </div>
+    {%- endfor %}
+
+    <h2>Languages</h2>
+    <div class="skill-group">
+      {%- for ref in cv.languages %}
+      {%- assign l = p.languages | where: "id", ref | first %}
+      <div class="skill-list"><strong>{{ l.language }}:</strong> {{ l.proficiency }}</div>
+      {%- endfor %}
+    </div>
+
+    <h2>Certifications</h2>
+    <div class="skill-group">
+      {%- for ref in cv.certifications %}
+      {%- assign c = p.licenses | where: "id", ref | first %}
+      {%- capture c_link %}{% if c.short.url %}{{ c.short.url }}{% else %}https://{{ c.credential_url }}{% endif %}{% endcapture %}
+      <div class="skill-list"><a href="{{ c_link }}" target="_blank" rel="noopener noreferrer">{{ c.short.name | default: c.name }}</a></div>
+      {%- endfor %}
+    </div>
+
+    {%- if cv.education.size > 0 %}
+    <h2>Education</h2>
+    <div class="skill-group">
+      {%- for ref in cv.education %}
+      {%- assign e = p.education | where: "id", ref | first %}
+      <div class="skill-list"><strong>{{ e.degree | escape }}</strong><br>{{ e.short.school | default: e.school | escape }} ({{ e.start }} - {{ e.end }})</div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </aside>
+
+  <div class="main-content">
+    <h2 class="first">Professional Summary</h2>
+    <p>{{ p.about.short.text | default: p.about.text | escape }}</p>
+
+    <h2>Experience</h2>
+    {%- for ref in cv.experience %}
+    {%- assign e = p.experience | where: "id", ref | first %}
+    {%- assign s = e.short %}
+    {%- assign st = s.start | default: e.start %}
+    {%- assign en = s.end | default: e.end %}
+    <section class="experience-item">
+      <div class="exp-header">
+        <h3>{{ s.role | default: e.title | escape }}</h3>
+        <span class="date">{% include period.html start=st end=en %}</span>
+      </div>
+      <div class="company">{{ s.company | default: e.company | escape }}{% if s.via %} <span class="via">&bull; {{ s.via | escape }}</span>{% endif %}</div>
+      {%- if s.bullets %}
+      <ul>
+        {%- for b in s.bullets %}
+        <li>{{ b | escape }}</li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <div class="long-text">{{ e.description | escape }}</div>
+      {%- endif %}
+      {%- if s.tech %}
+      <div class="tech-stack">Tech: {{ s.tech | escape }}</div>
+      {%- endif %}
+    </section>
+    {%- endfor %}
+
+    <section class="experience-item recent">
+      <div class="exp-header"><h3>{{ cv.recent.title }}</h3></div>
+      <ul>
+        {%- for it in cv.recent.items %}
+        {%- if it.ref %}
+        {%- assign pr = p.projects | where: "id", it.ref | first %}
+        <li><a class="project" href="{{ pr.url }}" target="_blank" rel="noopener noreferrer">{{ pr.name | escape }}</a>: {{ pr.short.description | default: pr.description | escape }}</li>
+        {%- else %}
+        <li>{{ it.text | escape }}</li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="experience-item other">
+      <div class="exp-header"><h3>Other Experience</h3></div>
+      <ul>
+        {%- for ref in cv.other_experience %}
+        {%- assign o = p.experience | where: "id", ref | first %}
+        {%- assign os = o.short %}
+        {%- assign ost = os.start | default: o.start %}
+        {%- assign oen = os.end | default: o.end %}
+        <li><strong>{{ os.role | default: o.title }}</strong> &mdash; {{ os.place | default: o.company | escape }} ({% include period.html start=ost end=oen %})</li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </div>
+</main>
+<nav class="version-nav" aria-label="Other versions">
+  <a class="version-switch" href="{{ site.full_version_path | relative_url }}" title="Every position, as on the full profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4.5 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 17.5h8v-.8c0-1.6-2.7-2.4-4-2.4s-4 .8-4 2.4v.8zM14 8v1.8h6V8h-6zm0 3.6v1.8h6v-1.8h-6zm0 3.6V17h4v-1.8h-4z"/></svg>
+    <span class="version-switch-label">Full profile</span>
+  </a>
+</nav>

@@ -101,6 +101,7 @@ def test_full_profile_hides_tabs_and_tools_on_paper():
 
 def test_clean_view_hides_the_tools_and_the_work_view_shows_them():
     css = csskit.without_at_blocks(_read("assets/cv/profile.css"))
-    assert csskit.declarations(css, ".tool, .edit-only")["display"] == "none"
-    shown = csskit.declarations(css, '[data-mode="edit"] .tool, [data-mode="edit"] .edit-only')
-    assert shown["display"] != "none"
+    for hidden in (".tool", ".edit-only"):
+        assert csskit.declarations(css, hidden)["display"] == "none", hidden
+        shown = csskit.declarations(css, f'[data-mode="edit"] {hidden}')
+        assert shown["display"] not in ("none", None), hidden

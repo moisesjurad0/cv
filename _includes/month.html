@@ -1,0 +1,5 @@
+{%- comment -%}"2024-01" -> "Jan 2024". Parameter: ym.{%- endcomment -%}
+{%- assign months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign parts = include.ym | split: "-" -%}
+{%- assign mi = parts[1] | plus: 0 | minus: 1 -%}
+{{ months[mi] }} {{ parts[0] }}

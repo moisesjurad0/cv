@@ -23,11 +23,18 @@ def _split(text):
     return yaml.safe_load(m.group(1)) or {}, text[m.end():]
 
 
-def _rewrite_includes(text):
-    """`{% include row.html a=b %}` becomes assigns plus a plain include; `include.a` becomes `include_a`."""
+def _rewrite_includes(text, used):
+    """`{% include row.html a=b %}` becomes assigns plus a plain include; `include.a` becomes `include_a`.
+
+    Jekyll gives every include call a fresh `include` hash, so the parameters the target file reads and the call does
+    not pass are reset to nil first (plain Liquid assigns would otherwise leak from the previous call).
+    """
     def call(m):
         left, name, args, right = m.groups()
-        parts = [f"{{% assign include_{k} = {v} %}}" for k, v in ARG.findall(args)]
+        given = ARG.findall(args)
+        names = {k for k, _ in given}
+        parts = [f"{{% assign include_{k} = nil %}}" for k in sorted(used.get(name, set()) - names)]
+        parts += [f"{{% assign include_{k} = {v} %}}" for k, v in given]
         parts.append(f"{{% include '{name}' %}}")
         if left:
             parts[0] = parts[0].replace("{%", "{%-", 1)
@@ -77,11 +84,14 @@ def build(root, data=None, config=None):
         data(site_data)
     site = dict(cfg, data=site_data)
 
-    includes = {}
+    raw, used = {}, {}
     inc_dir = root / "_includes"
     if inc_dir.is_dir():
         for f in inc_dir.rglob("*.html"):
-            includes[f.relative_to(inc_dir).as_posix()] = _rewrite_includes(_rewrite_params(f.read_text(encoding="utf-8")))
+            name = f.relative_to(inc_dir).as_posix()
+            raw[name] = f.read_text(encoding="utf-8")
+            used[name] = set(re.findall(r"\binclude\.(\w+)", raw[name]))
+    includes = {name: _rewrite_includes(_rewrite_params(text), used) for name, text in raw.items()}
     env = Environment(loader=DictLoader(includes))
     for name, fn in _filters(cfg).items():
         env.add_filter(name, fn)
@@ -93,7 +103,7 @@ def build(root, data=None, config=None):
             layouts[f.stem] = _split(f.read_text(encoding="utf-8"))
 
     def render(body, **ctx):
-        return env.from_string(_rewrite_includes(body)).render(site=site, **ctx)
+        return env.from_string(_rewrite_includes(body, used)).render(site=site, **ctx)
 
     pages = {}
     for f in sorted(root.rglob("*")):

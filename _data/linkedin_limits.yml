@@ -1,0 +1,32 @@
+# Field limits of the LinkedIn editor, each with its source and whether LinkedIn itself confirms it.
+# `confirmed: false` means the number comes from third parties: the full profile shows it with a «~» and you check it
+# once in the LinkedIn editor (change `max` here if it differs). Lengths are counted in UTF-16 units, as JavaScript does.
+#
+# headline, about and experience_description limit one text field each. `skills` limits the whole Skills list.
+# `position_skills` is how many skills one position takes: only the first of them are published, the rest are listed
+# as «not published» in the full profile.
+
+headline:
+  max: 220
+  confirmed: false
+  source: "third-party sources; LinkedIn's help gives no number"
+
+about:
+  max: 2600
+  confirmed: true
+  source: "LinkedIn Talent Solutions blog"
+
+experience_description:
+  max: 2000
+  confirmed: false
+  source: "third-party sources; LinkedIn's help gives no number"
+
+skills:
+  max: 100
+  confirmed: true
+  source: "LinkedIn Help a549047, Add and remove skills"
+
+position_skills:
+  max: 5
+  confirmed: false
+  source: "not in LinkedIn's help; seen in the editor by third parties"

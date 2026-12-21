@@ -1,0 +1,2 @@
+{%- comment -%}"2024-01" and "present" -> "Jan 2024 - Present". Parameters: start, end.{%- endcomment -%}
+{%- include month.html ym=include.start %} - {% if include.end == "present" %}Present{% else %}{% include month.html ym=include.end %}{% endif %}

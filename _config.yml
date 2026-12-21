@@ -1,0 +1,28 @@
+# Site settings. The content lives in _data/profile.yml (the single source) and _data/cv.yml (the one-page layout).
+title: Moises Jurado - CV
+description: CV of Moises Jurado - Python Engineer, Backend, DevOps
+url: 'https://moisesjurad0.github.io'
+
+# The CI build passes the path GitHub reports (--baseurl), so the same commit serves /cv-next/ and /cv/.
+baseurl: '/cv'
+
+# Where the full profile lives (the one-page CV is the site root).
+# Its first address, /full/, is kept alive by the two redirect pages in the folder full (they read this value).
+full_version_path: '/linkedin-version/'
+
+# Filled in by the CI build (commit and release); «dev» on a local build.
+build_commit: dev
+release: dev
+
+encoding: "utf-8"
+
+# Not part of the site: tooling, the encrypted store (the pipeline builds /d/ from them) and local files.
+exclude:
+  - tools
+  - documentado
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - node_modules
+  - vendor

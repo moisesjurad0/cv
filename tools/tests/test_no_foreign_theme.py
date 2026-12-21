@@ -37,7 +37,8 @@ def test_no_theme_directory_is_present():
 def test_no_theme_credit_or_dependency_in_any_text_file():
     hits = []
     for p in _worktree_files():
-        if p in SELF or p.startswith("tools/tests/fixtures/") or not p.endswith(
+        # _data/ is the author's content (a job's tech stack may name Bootstrap); everything else is site code.
+        if p in SELF or p.startswith(("tools/tests/fixtures/", "_data/")) or not p.endswith(
                 (".html", ".yml", ".md", ".css", ".js", ".json", ".txt", ".py", ".mjs", "Gemfile")):
             continue
         text = (REPO / p).read_text(encoding="utf-8").lower()

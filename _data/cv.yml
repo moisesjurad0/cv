@@ -1,0 +1,30 @@
+# The one-page CV (A4), built from references to blocks of profile.yml. The long data never reads this file.
+# Each entry is the `id` of a block in profile.yml; the block's own `short:` override, if it has one, says how it
+# reads on the sheet, and without one the long text is used.
+# `from` names a contact link of profile.yml (intro.contact); an entry with `text` is only for the sheet.
+
+contact:
+  - { icon: mail, from: email }
+  - { icon: linkedin, from: linkedin }
+  - { icon: github, from: github }
+  - { icon: credly, text: credly.com/users/moisesjurad0, url: "https://www.credly.com/users/moisesjurad0", external: true }
+  - { icon: web, from: website }
+  - { icon: pin, text: "Peru (UTC-5) · Remote" }
+
+skills: [python-backend, cloud, devops, databases, architecture, ai]
+languages: [spanish, english]
+certifications: [psd1, az900]
+education: [systems-analyst]
+
+# Positions on the sheet, in order. The Claro position (hitss) also covers mdp-claro: its short override carries the
+# merged dates and text.
+experience: [unacem, self-employed, indra, hitss]
+
+recent:
+  title: "Open Source & Recent Work"
+  items:
+    - { ref: panoptic-board }
+    - { ref: design-and-ship }
+    - text: "Daily work with Claude Code: multi-agent orchestration, hooks, test-first delivery."
+
+other_experience: [mdp-belmond, sanitas, cosapi, matzziel, metroil]

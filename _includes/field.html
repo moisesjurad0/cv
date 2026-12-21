@@ -1,0 +1,14 @@
+{%- comment -%}
+  One LinkedIn field: label, counter (filled by copy.js), Copy button and the exact text.
+  Parameters: field (name), label, text, max and confirmed (optional limit). The print page has no tools.
+{%- endcomment -%}
+<div class="field" data-field="{{ include.field }}"{% if include.max %} data-max="{{ include.max }}" data-confirmed="{{ include.confirmed }}"{% endif %}>
+  <div class="field-head">
+    <span class="field-label">{{ include.label }}</span>
+    {%- unless page.print %}
+    {%- if include.max %}<span class="tool counter" data-counter></span>{% endif %}
+    <button type="button" class="tool copy" data-copy="{{ include.field }}">Copy</button>
+    {%- endunless %}
+  </div>
+  <pre class="field-text" id="{{ include.field }}">{{ include.text | escape }}</pre>
+</div>

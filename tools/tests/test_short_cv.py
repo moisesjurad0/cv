@@ -12,7 +12,7 @@ from conftest import REPO
 
 PUBLISHED = (REPO / "tools" / "tests" / "fixtures" / "short_cv_published.txt").read_text(encoding="utf-8").splitlines()
 LONG_TEMPLATES = ["_layouts/profile.html", "linkedin-version/index.html", "linkedin-version/print.html",
-                  "_includes/field.html"]
+                  "_includes/field.html", "_includes/profile_body.html", "_includes/month.html", "_includes/period.html"]
 
 
 def _short(data=None):

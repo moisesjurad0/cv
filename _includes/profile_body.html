@@ -1,0 +1,126 @@
+{%- assign p = site.data.profile -%}
+{%- assign lim = site.data.linkedin_limits -%}
+{%- assign need = "Needs your input" -%}
+<section class="block" id="intro">
+  <h1>{{ p.intro.first_name }} {{ p.intro.last_name }}</h1>
+  <h2>Intro</h2>
+  {% include field.html field="headline" label="Headline" text=p.intro.headline max=lim.headline.max confirmed=lim.headline.confirmed %}
+  {%- if p.intro.location %}<p class="meta">{{ p.intro.location }}</p>{% else %}<p class="meta edit-only">Location: {{ need }}</p>{% endif %}
+  {%- if p.intro.industry %}<p class="meta">{{ p.intro.industry }}</p>{% else %}<p class="meta edit-only">Industry: {{ need }}</p>{% endif %}
+  <ul class="contact">
+    <li><a href="mailto:{{ p.intro.contact.email }}">{{ p.intro.contact.email }}</a></li>
+    <li><a href="https://{{ p.intro.contact.website }}">{{ p.intro.contact.website }}</a></li>
+    <li><a href="https://www.linkedin.com/in/{{ p.intro.contact.linkedin }}">linkedin.com/in/{{ p.intro.contact.linkedin }}</a></li>
+    <li><a href="https://github.com/{{ p.intro.contact.github }}">github.com/{{ p.intro.contact.github }}</a></li>
+  </ul>
+</section>
+
+<section class="block" id="about">
+  <h2>About</h2>
+  {% include field.html field="about" label="About" text=p.about.text max=lim.about.max confirmed=lim.about.confirmed %}
+  <p class="meta">Top skills:
+    {%- for s in p.about.top_skills %} <span class="chip">{{ s | escape }}</span>{% endfor %}</p>
+</section>
+
+{%- if p.featured.size > 0 %}
+<section class="block" id="featured">
+  <h2>Featured</h2>
+  <ul>
+    {%- for f in p.featured %}
+    <li><a href="{{ f.url }}">{{ f.title | escape }}</a>{% if f.note %} <span class="edit-only">({{ f.note | escape }})</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="block" id="experience">
+  <h2>Experience</h2>
+  {%- for e in p.experience %}
+  <article class="position" id="position-{{ e.id }}">
+    <h3>{{ e.title | escape }}</h3>
+    <p class="meta">{{ e.company | escape }} &middot; {% include period.html start=e.start end=e.end %}</p>
+    <p class="meta">
+      {%- if e.employment_type %}{{ e.employment_type }}{% else %}<span class="edit-only">Employment type: {{ need }}</span>{% endif %}
+      {%- if e.location %} &middot; {{ e.location }}{% else %} <span class="edit-only">Location: {{ need }}</span>{% endif %}
+      {%- if e.location_type %} &middot; {{ e.location_type }}{% else %} <span class="edit-only">Location type: {{ need }}</span>{% endif %}
+    </p>
+    {% assign f_title = "experience." | append: e.id | append: ".title" %}
+    {% include field.html field=f_title label="Title" text=e.title %}
+    {% assign f_company = "experience." | append: e.id | append: ".company" %}
+    {% include field.html field=f_company label="Company" text=e.company %}
+    {% assign f_desc = "experience." | append: e.id | append: ".description" %}
+    {% include field.html field=f_desc label="Description" text=e.description max=lim.experience_description.max confirmed=lim.experience_description.confirmed %}
+    <ul class="skills">
+      {%- for s in e.skills %}
+      {%- if forloop.index > lim.position_skills.max %}
+      <li class="skill-over">{{ s | escape }} (not published: over {{ lim.position_skills.max }})</li>
+      {%- else %}
+      <li>{{ s | escape }}</li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- if e.open_data.size > 0 %}
+    <ul class="open-data edit-only">
+      {%- for d in e.open_data %}
+      <li>{{ d | escape }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="block" id="education">
+  <h2>Education</h2>
+  {%- for e in p.education %}
+  <article class="position">
+    <h3>{{ e.school | escape }}</h3>
+    <p class="meta">{{ e.degree | escape }} &middot; {{ e.start }} - {{ e.end }}</p>
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="block" id="licenses">
+  <h2>Licenses &amp; certifications</h2>
+  {%- for l in p.licenses %}
+  <article class="position">
+    <h3>{{ l.name | escape }}</h3>
+    <p class="meta">{{ l.issuer | escape }} &middot; Issued {% include month.html ym=l.issued %}</p>
+    <p class="meta"><a href="https://{{ l.credential_url }}">{{ l.credential_url }}</a>
+      {%- if l.credential_id %} &middot; ID {{ l.credential_id }}{% else %} <span class="edit-only">Credential ID: {{ need }}</span>{% endif %}</p>
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="block" id="projects">
+  <h2>Projects</h2>
+  <p class="meta">{{ p.projects_intro | escape }}</p>
+  {%- for r in p.projects %}
+  <article class="position">
+    <h3><a href="{{ r.url }}">{{ r.name | escape }}</a></h3>
+    <p>{{ r.description | escape }}</p>
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="block" id="skills">
+  <h2>Skills</h2>
+  <div class="field" data-field="skills" data-max="{{ lim.skills.max }}" data-confirmed="{{ lim.skills.confirmed }}" data-count="{{ p.skills.size }}">
+    <div class="field-head"><span class="field-label">Skills</span>{% unless page.print %}<span class="tool counter" data-counter></span>{% endunless %}</div>
+    <ol class="skills">
+      {%- for s in p.skills %}
+      <li>{{ s | escape }}</li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="languages">
+  <h2>Languages</h2>
+  <ul>
+    {%- for l in p.languages %}
+    <li>{{ l.language }}: {{ l.proficiency }}</li>
+    {%- endfor %}
+  </ul>
+  <p class="meta edit-only">Sections with no data yet: Services, Career break, Courses, Recommendations, Volunteer experience, Publications, Patents, Honors &amp; awards, Test scores, Organizations, Causes.</p>
+</section>

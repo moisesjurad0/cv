@@ -45,7 +45,7 @@ def test_measured_lengths_match_the_design_page(loaded):
 def test_length_counts_like_javascript_utf16_units():
     assert check_profile.utf16_len("abc") == 3
     assert check_profile.utf16_len("\U0001F600") == 2  # one character, two UTF-16 units
-    assert check_profile.utf16_len("Telef\u00f3nica") == 9
+    assert check_profile.utf16_len("Telef\u00f3nica") == 10
 
 
 @pytest.mark.parametrize("mutation, field", [
