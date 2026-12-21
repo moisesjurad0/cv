@@ -44,7 +44,7 @@ def test_each_text_field_has_a_counter_with_the_limit_of_its_file(loaded, html):
 def test_every_field_has_a_copy_button_aimed_at_its_text(html):
     fields = len(textkit.verbatim(html, "field-text"))
     buttons = re.findall(r'<button type="button" class="tool copy" data-copy="([\w.-]+)"', html)
-    ids = re.findall(r'<pre class="field-text" id="([\w.-]+)"', html)
+    ids = re.findall(r'<pre class="field-text[^"]*" id="([\w.-]+)"', html)
     assert len(buttons) == fields == len(ids) and set(buttons) == set(ids)
 
 

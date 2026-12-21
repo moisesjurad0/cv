@@ -2,22 +2,25 @@
 <html lang="en" data-mode="clean">
 <head>
   {%- include meta.html %}
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.data.profile.intro.first_name }} {{ site.data.profile.intro.last_name }} - Full profile</title>
+  <!-- Same fixed width as the one-page CV: phones scale the sheet down instead of reflowing it. -->
+  <meta name="viewport" content="width=794">
+  <title>{{ site.data.profile.intro.first_name }} {{ site.data.profile.intro.last_name }} - Resume, long version</title>
   <meta name="description" content="{{ site.description }}">
+  {%- include fonts.html %}
   <link rel="stylesheet" href="{{ '/assets/cv/theme.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/cv/cv.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/cv/profile.css' | relative_url }}">
 </head>
 <body>
+{{ content }}
 {%- unless page.print %}
-<nav class="tabs" aria-label="Versions">
-  <a href="{{ '/' | relative_url }}">One-page CV</a>
-  <a href="{{ site.full_version_path | relative_url }}" aria-current="page">Full profile</a>
+<nav class="version-nav" aria-label="Other versions">
+  <a class="version-switch" href="{{ '/' | relative_url }}" title="The same CV on one A4 page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM7 12v1.8h10V12H7zm0 3.6v1.8h7v-1.8H7z"/></svg>
+    <span class="version-switch-label">A4 version</span>
+  </a>
 </nav>
 {%- endunless %}
-<main class="profile">
-{{ content }}
-</main>
 <footer class="site-footer">© Moises Jurado &middot; {{ site.release }}</footer>
 {%- unless page.print %}
 <script src="{{ '/assets/cv/copy.js' | relative_url }}"></script>

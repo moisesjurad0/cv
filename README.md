@@ -6,7 +6,7 @@ data file.
 | Version | URL | What it is |
 |---|---|---|
 | One page (A4, the default) | `/cv/` | built from references to blocks of the full data |
-| Full profile | `/cv/linkedin-version/` (and `/print`) | every field, with a character counter and a Copy button |
+| Long version (LinkedIn version) | `/cv/linkedin-version/` (and `/print`) | every field, with a character counter and a Copy button |
 
 `/cv/full/` and `/cv/full/print` still work: they redirect to the full profile (GitHub Pages cannot answer a 301, so
 they use a meta refresh, a canonical link and `location.replace`).
@@ -49,7 +49,7 @@ page follow the system theme, and a print or a PDF always comes out white, becau
 stylesheets (`cv.css`, `profile.css`, `deadlink.css`, `tools/viewer.css`) use only those variables; a test fails on any
 other colour and on any text below 4.5 contrast.
 
-The one-page CV links to the full profile with a pill fixed at the bottom-right (`.version-switch`), hidden on paper.
+The one-page CV links to the long version with a pill labelled «LinkedIn version», fixed at the bottom-right (`.version-switch`), hidden on paper; the long version has the same pill labelled «A4 version», pointing back. The long version is the same sheet (cv.css, theme.css) grown taller; a test compares the computed style of equivalent elements in both, light and dark.
 It shows icon and label from 1200 px of window width, only the icon from 940 px, and below that it sits under the sheet.
 
 ## Pipeline

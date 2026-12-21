@@ -17,7 +17,7 @@ import jekyll_lite
 from conftest import REPO
 
 PROPS = ["fontFamily", "fontSize", "lineHeight", "fontWeight", "color", "letterSpacing", "textTransform",
-         "backgroundColor", "borderBottomColor", "borderBottomWidth", "width", "boxShadow"]
+         "backgroundColor", "borderBottomColor", "borderBottomWidth", "boxShadow"]
 # (name, selector on the one-page CV, selector on the long version)
 PAIRS = [
     ("page", "body", "body"),
@@ -35,7 +35,7 @@ PAIRS = [
 ]
 PICK = """<script>(function(){var pairs=%s,which=%d,out={};pairs.forEach(function(p){var e=document.querySelector(p[which]);
 if(!e){out[p[0]]=null;return;}var c=getComputedStyle(e),r={};%s.forEach(function(k){r[k]=c[k];});out[p[0]]=r;});
-var o=document.createElement('pre');o.id='__out';o.textContent=JSON.stringify(out);document.body.appendChild(o);}());</script>"""
+out.sheetWidth=getComputedStyle(document.querySelector('.resume-container')).width;out.sheetHeight=document.querySelector('.resume-container').offsetHeight;var o=document.createElement('pre');o.id='__out';o.textContent=JSON.stringify(out);document.body.appendChild(o);}());</script>"""
 
 
 def _chrome():
@@ -98,6 +98,12 @@ def test_equivalent_elements_look_the_same_in_both_versions(styles, name, dark):
     assert short is not None, f"the one-page CV lost {name}"
     assert long_ is not None, f"the long version has no {name}"
     assert long_ == short
+
+
+@pytest.mark.parametrize("dark", [False, True], ids=["light", "dark"])
+def test_the_sheet_is_the_same_a4_width_and_grows_taller(styles, dark):
+    assert styles["long", dark]["sheetWidth"] == styles["short", dark]["sheetWidth"]
+    assert styles["long", dark]["sheetHeight"] > 2 * styles["short", dark]["sheetHeight"], "several A4 pages, not one"
 
 
 def test_the_check_can_tell_themes_apart(styles):
