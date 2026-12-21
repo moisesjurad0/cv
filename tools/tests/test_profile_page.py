@@ -55,7 +55,7 @@ def test_what_only_the_owner_knows_shows_only_in_the_work_view(html):
 
 
 def test_the_page_has_every_linkedin_section(html):
-    for heading in ("Intro", "About", "Experience", "Education", "Licenses &amp; certifications", "Projects",
+    for heading in ("About", "Experience", "Education", "Licenses &amp; certifications", "Projects",
                     "Skills", "Languages"):
         assert f">{heading}<" in html, heading
 

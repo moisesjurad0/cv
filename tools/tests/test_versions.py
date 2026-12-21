@@ -32,10 +32,10 @@ def test_short_cv_links_to_the_full_profile_after_the_sheet():
     html = jekyll_lite.build(REPO)["/"]
     nav = re.search(r'<nav class="version-nav".*?</nav>', html, re.S).group(0)
     assert html.index("</main>") < html.index(nav)
-    assert re.search(r'<span class="version-switch-label">Full profile</span>', nav)
-    assert 'title="Every position, as on the full profile"' in nav
+    assert re.search(r'<span class="version-switch-label">LinkedIn version</span>', nav)
+    assert 'href="/cv/linkedin-version/"' in nav
     assert "<svg" in nav and 'aria-hidden="true"' in nav
-    assert "LinkedIn" not in nav
+    assert "Full profile" not in html
 
 
 def test_pill_is_fixed_bottom_right_and_36px_tall():
@@ -81,22 +81,43 @@ def test_the_pill_is_never_part_of_the_documented_cv():
     assert "version-switch" not in main
 
 
-# ---- the mirror on the full profile -------------------------------------------------
+# ---- the mirror on the long version ------------------------------------------------
 
-def test_full_profile_has_two_tabs_and_links_back_to_the_one_page_cv():
+def test_long_version_has_the_same_pill_pointing_back_to_the_a4_version():
     html = jekyll_lite.build(REPO)["/linkedin-version/"]
-    tabs = re.search(r'<nav class="tabs"[^>]*>(.*?)</nav>', html, re.S).group(1)
-    assert re.search(r'<a href="/cv/">One-page CV</a>', tabs)
-    assert re.search(r'<a href="/cv/linkedin-version/" aria-current="page">Full profile</a>', tabs)
+    nav = re.search(r'<nav class="version-nav".*?</nav>', html, re.S).group(0)
+    assert html.index("</main>") < html.index(nav)
+    assert re.search(r'<a class="version-switch" href="/cv/"', nav)
+    assert re.search(r'<span class="version-switch-label">A4 version</span>', nav)
+    assert "<svg" in nav and 'aria-hidden="true"' in nav
 
 
-def test_full_profile_hides_tabs_and_tools_on_paper():
+def test_long_version_lost_the_old_two_tab_nav_and_its_labels():
+    html = jekyll_lite.build(REPO)["/linkedin-version/"]
+    assert 'class="tabs"' not in html
+    assert "One-page CV" not in html and "Full profile" not in html
+
+
+def test_the_pill_is_not_on_paper():
+    page = jekyll_lite.build(REPO)["/linkedin-version/print"]
+    assert "version-switch" not in page and "<nav" not in page
+
+
+def test_long_version_uses_the_stylesheets_of_the_short_cv():
+    html = jekyll_lite.build(REPO)["/linkedin-version/"]
+    hrefs = re.findall(r'<link rel="stylesheet" href="([^"]+)"', html)
+    assert hrefs == ["/cv/assets/cv/theme.css", "/cv/assets/cv/cv.css", "/cv/assets/cv/profile.css"]
+    assert '<meta name="viewport" content="width=794">' in html
+    assert re.search(r'<main class="resume-container long">', html)
+
+
+def test_long_version_hides_the_tools_on_paper_and_lets_the_sheet_grow():
     css = _read("assets/cv/profile.css")
     blocks = [body for prelude, body in csskit.at_blocks(css) if "print" in prelude]
     assert len(blocks) == 1
-    for selector in (".tabs", ".tool"):
-        assert csskit.declarations(blocks[0], selector)["display"] == "none"
-    assert csskit.declarations(blocks[0], "body")["background"] == "#fff"
+    assert csskit.declarations(blocks[0], ".tool")["display"] == "none"
+    sheet = csskit.declarations(blocks[0], ".resume-container.long")
+    assert (sheet["height"], sheet["break-inside"]) == ("auto", "auto")
 
 
 def test_clean_view_hides_the_tools_and_the_work_view_shows_them():
