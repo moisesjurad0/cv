@@ -75,8 +75,13 @@ def test_no_reference_to_the_old_address_is_left():
     assert hits == []
 
 
-def test_the_footer_carries_the_owner_and_the_release(pages):
-    assert "\u00a9 Moises Jurado" in pages["/linkedin-version/"]
+def test_no_page_carries_a_footer_with_the_owner_or_the_release():
+    # Moi (21-12): «abajo dice Moisés Jurado · main, como una marca de registrado ... no quiero que se vea como un repo».
+    pages = jekyll_lite.build(REPO, config={"release": "main"})
+    for permalink in ("/", "/linkedin-version/", "/linkedin-version/print"):
+        html = pages[permalink]
+        assert "site-footer" not in html and "\u00a9" not in html and "&copy;" not in html, permalink
+        assert "&middot; main" not in html and "· main" not in html, permalink
 
 
 def test_every_public_page_carries_the_commit_marker_the_smoke_test_reads(pages):

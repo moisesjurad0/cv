@@ -64,7 +64,7 @@ def test_pill_leaves_the_flow_only_while_the_margin_can_hold_it():
     assert margin - _px(base["right"]) - icon_width > 0
     under = csskit.declarations(blocks[939], ".version-switch")
     assert under["position"] == "static"
-    assert under["width"] == "auto", "the label comes back under the sheet"
+    assert base["width"].endswith("px") and under["width"].endswith("px"), "a fixed width, label back under the sheet"
     nav = csskit.declarations(blocks[939], ".version-nav")
     assert nav["width"] == "210mm" and nav["justify-content"] == "flex-end"
 
