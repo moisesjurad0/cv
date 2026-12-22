@@ -124,7 +124,8 @@ def test_positions_are_divided_by_a_quiet_line(geo):
     seps = geo["long", "wide", False]["separators"]
     assert len(seps) > 5
     assert seps[0][0] == "none", "no line above the first position"
-    assert all(style == "dotted" and width == "1px" for style, width in seps[1:])
+    bare = [s for s in seps[1:] if s != ["dotted", "1px"]]
+    assert len(bare) == 1 and bare[0][0] == "none", "only the first role of the one company group has none: the group has it"
 
 
 def test_no_footer_on_either_sheet(geo):

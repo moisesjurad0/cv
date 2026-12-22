@@ -16,9 +16,16 @@
 .long .exp-header h3 { order: 1; margin-bottom: .1rem; }
 .long .company { order: 2; margin-bottom: .1rem; }
 .long .exp-header .date { order: 3; margin-bottom: .1rem; }
-.long .company + .skill-list { order: 4; margin-bottom: .5rem; }
+.long .company + .skill-list, .long .exp-header + .skill-list { order: 4; margin-bottom: .5rem; }
 .long .experience-item + .experience-item { border-top: 1px dotted var(--line); }
 .long section > h2 + .experience-item { padding-top: .2rem; }
+
+/* Consecutive positions at one company: its name and the total once, then the roles on a thin line, as on LinkedIn. */
+.long .experience-group { padding: 1.1rem 0 0; }
+.long .experience-item + .experience-group, .long .experience-group + .experience-item, .long .experience-group + .experience-group { border-top: 1px dotted var(--line); }
+.long .group-name { margin-bottom: .1rem; }
+.long .group-total { font-size: .85rem; color: var(--text-muted); }
+.long .experience-group .experience-item { margin-left: .3rem; padding: .7rem 0 .7rem 1rem; border-left: 2px solid var(--line); }
 
 /* Featured reads as a row of cards, as on LinkedIn. */
 .long #featured ul { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0 0 1rem; list-style: none; }

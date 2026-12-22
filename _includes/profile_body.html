@@ -39,13 +39,34 @@
 
     <section id="experience">
       <h2>Experience</h2>
+      {%- assign in_group = false %}
       {%- for e in p.experience %}
+      {%- assign older = p.experience[forloop.index] %}
+      {%- capture joins %}{% include joins_older.html newer=e older=older %}{% endcapture %}
+      {%- assign joins = joins | strip %}
+      {%- if joins == "yes" and in_group == false %}
+      {%- assign in_group = true %}
+      {%- assign first = e.start %}
+      {%- assign newer = e %}
+      {%- for o in p.experience offset: forloop.index %}
+      {%- capture still %}{% include joins_older.html newer=newer older=o %}{% endcapture %}
+      {%- assign still = still | strip %}
+      {%- if still != "yes" %}{% break %}{% endif %}
+      {%- assign first = o.start %}
+      {%- assign newer = o %}
+      {%- endfor %}
+      <div class="experience-group">
+        <h3 class="group-name">{{ e.company | escape }}</h3>
+        <div class="group-total">{% include duration.html start=first end=e.end %}</div>
+      {%- endif %}
       <article class="experience-item" id="position-{{ e.id }}">
         <div class="exp-header">
           <h3>{{ e.title | escape }}</h3>
-          <span class="date">{% include period.html start=e.start end=e.end %}</span>
+          <span class="date">{% include period.html start=e.start end=e.end %} &middot; <span class="duration">{% include duration.html start=e.start end=e.end %}</span></span>
         </div>
+        {%- unless in_group %}
         <div class="company">{{ e.company | escape }}</div>
+        {%- endunless %}
         <div class="skill-list">
           {%- if e.employment_type %}{{ e.employment_type }}{% else %}<span class="edit-only">Employment type: {{ need }}</span>{% endif %}
           {%- if e.location %} &middot; {{ e.location }}{% else %} <span class="edit-only">Location: {{ need }}</span>{% endif %}
@@ -74,6 +95,10 @@
         </ul>
         {%- endif %}
       </article>
+      {%- if in_group and joins != "yes" %}
+      {%- assign in_group = false %}
+      </div><!-- group -->
+      {%- endif %}
       {%- endfor %}
     </section>
 

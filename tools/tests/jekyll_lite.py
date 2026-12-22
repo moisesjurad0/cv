@@ -4,6 +4,7 @@ layouts, `site.data`, `relative_url` / `absolute_url` and Jekyll-style `{% inclu
 The real build (Bundler + Jekyll) runs in CI. This renderer lets the data and the templates be tested on any PC.
 Liquid itself comes from python-liquid, which follows the same language as Jekyll's Ruby Liquid.
 """
+import datetime
 import re
 from pathlib import Path
 
@@ -70,10 +71,11 @@ def _filters(config):
     return {"relative_url": relative_url, "absolute_url": absolute_url}
 
 
-def build(root, data=None, config=None):
+def build(root, data=None, config=None, now=None):
     """{permalink: html} for every page of the site under `root`.
 
-    `data(d)` may mutate the loaded `site.data` dict before rendering; `config` overrides _config.yml keys.
+    `data(d)` may mutate the loaded `site.data` dict before rendering; `config` overrides _config.yml keys;
+    `now` (ISO date) is the day of the build, `site.time`.
     """
     root = Path(root)
     cfg_file = root / "_config.yml"
@@ -82,7 +84,7 @@ def build(root, data=None, config=None):
     site_data = load_data(root)
     if data:
         data(site_data)
-    site = dict(cfg, data=site_data)
+    site = dict(cfg, data=site_data, time=datetime.datetime.fromisoformat(now) if now else datetime.datetime.now())
 
     raw, used = {}, {}
     inc_dir = root / "_includes"

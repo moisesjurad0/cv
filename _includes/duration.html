@@ -1,0 +1,12 @@
+{%- comment -%}"2018-10" and "2019-10" -> "1 yr 1 mo": both end months count, as on LinkedIn. Parameters: start, end.{%- endcomment -%}
+{%- assign du_start = include.start -%}
+{%- assign du_end = include.end -%}
+{%- capture du_a %}{% include month_number.html ym=du_start %}{% endcapture -%}
+{%- capture du_b %}{% include month_number.html ym=du_end %}{% endcapture -%}
+{%- assign du_a = du_a | strip | plus: 0 -%}
+{%- assign du_total = du_b | strip | minus: du_a | plus: 1 -%}
+{%- assign du_years = du_total | divided_by: 12 -%}
+{%- assign du_months = du_total | modulo: 12 -%}
+{%- if du_years > 0 %}{{ du_years }} yr{% if du_years > 1 %}s{% endif %}{% endif -%}
+{%- if du_years > 0 and du_months > 0 %}{{ " " }}{% endif -%}
+{%- if du_months > 0 %}{{ du_months }} mo{% if du_months > 1 %}s{% endif %}{% endif -%}

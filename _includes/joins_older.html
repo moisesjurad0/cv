@@ -1,0 +1,13 @@
+{%- comment -%}"yes" when a position and the next older one belong together, by LinkedIn's rule: same company, and the newer
+one starts at most a month after the older one ends. Parameters: newer, older.{%- endcomment -%}
+{%- assign jo_n = include.newer -%}
+{%- assign jo_o = include.older -%}
+{%- if jo_n and jo_o and jo_n.company == jo_o.company -%}
+{%- assign jo_start = jo_n.start -%}
+{%- assign jo_end = jo_o.end -%}
+{%- capture jo_a %}{% include month_number.html ym=jo_start %}{% endcapture -%}
+{%- capture jo_b %}{% include month_number.html ym=jo_end %}{% endcapture -%}
+{%- assign jo_b = jo_b | strip | plus: 0 -%}
+{%- assign jo_gap = jo_a | strip | minus: jo_b -%}
+{%- if jo_gap <= 1 %}yes{% endif -%}
+{%- endif -%}

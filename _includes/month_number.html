@@ -1,0 +1,5 @@
+{%- comment -%}"2019-10" -> 24238 (months since year 0), "present" -> the month of the build. Parameter: ym.{%- endcomment -%}
+{%- assign mn_ym = include.ym -%}
+{%- if mn_ym == "present" %}{% assign mn_ym = site.time | date: "%Y-%m" %}{% endif -%}
+{%- assign mn_parts = mn_ym | split: "-" -%}
+{{ mn_parts[0] | times: 12 | plus: mn_parts[1] }}
