@@ -14,6 +14,10 @@
   --line: #e2e8f0;
   --shadow-sheet: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
   --shadow-pill: 0 2px 8px rgba(0,0,0,.18);
+  /* Type weights. Dark text on white keeps the classic steps. */
+  --weight-bold: 700;
+  --weight-semibold: 600;
+  --weight-medium: 500;
 }
 
 @media screen and (prefers-color-scheme: dark) {
@@ -25,12 +29,18 @@
     --accent-light: #1a2431;
     --text-main: #ebe9e3;
     --text-muted: #cdc9bf;
-    --bg-page: #000000;
+    /* Not pure black around the sheet: the sheet's edge and shadow stay visible (Material, dark theme). */
+    --bg-page: #0a0a0a;
     --bg-sheet: #101010;
     --bg-sidebar: #191919;
     --line: #444444;
     --shadow-sheet: 0 0 0 1px #444444, 0 20px 25px -5px rgba(0,0,0,.6);
     --shadow-pill: 0 2px 8px rgba(0,0,0,.5);
+    /* Light strokes on a dark ground look heavier and bloom (irradiation, worse with astigmatism):
+       every weight drops one step, so bold reads as bold and not as a blur. Contrast stays as Moi asked. */
+    --weight-bold: 600;
+    --weight-semibold: 500;
+    --weight-medium: 400;
   }
 }
 

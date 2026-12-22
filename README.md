@@ -47,10 +47,14 @@ Colours live in `assets/cv/theme.css`: a light set for screen and paper, and a d
 `@media screen and (prefers-color-scheme: dark)`. The one-page CV, the full profile, the documented CV and the 404
 page follow the system theme, and a print or a PDF always comes out white, because paper is not `screen`. The other
 stylesheets (`cv.css`, `profile.css`, `deadlink.css`, `tools/viewer.css`) use only those variables; a test fails on any
-other colour and on any text below 4.5 contrast.
+other colour and on any text below 4.5 contrast. Type weights are variables too (`--weight-bold`, `--weight-semibold`,
+`--weight-medium`): the dark set drops each one step, because light text on a dark ground looks heavier and blurs.
 
 The one-page CV links to the long version with a pill labelled «LinkedIn version», fixed at the bottom-right (`.version-switch`), hidden on paper; the long version has the same pill labelled «A4 version», pointing back. The long version is the same sheet (cv.css, theme.css) grown taller; a test compares the computed style of equivalent elements in both, light and dark.
 It shows icon and label from 1200 px of window width, only the icon from 940 px, and below that it sits under the sheet.
+Both pills have one fixed width whatever their label, and the page reserves the scrollbar gutter, so switching versions
+moves nothing: the long sheet keeps the short CV's grid (the name at the sidebar's padding, the text in the main
+column's measure, the dates in a strip under the sidebar's width) and a test checks that geometry in Chrome.
 
 ## Pipeline
 

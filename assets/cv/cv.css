@@ -2,7 +2,8 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 12px; }
+/* A reserved scrollbar gutter: the long page scrolls and the short one may not, the sheet must not move. */
+html { font-size: 12px; scrollbar-gutter: stable; }
 
 body {
   font-family: 'Inter', sans-serif;
@@ -37,7 +38,7 @@ body {
 h1 {
   font-family: 'Outfit', sans-serif;
   font-size: 2.3rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   color: var(--primary);
   line-height: 1.1;
   margin-bottom: .5rem;
@@ -46,7 +47,7 @@ h1 {
 h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -61,12 +62,12 @@ h2.first { margin-top: 0; }
 h3 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   color: var(--primary);
   margin-bottom: .2rem;
 }
 
-.tagline { font-size: .95rem; font-weight: 500; color: var(--accent); margin-bottom: 2rem; }
+.tagline { font-size: .95rem; font-weight: var(--weight-medium); color: var(--accent); margin-bottom: 2rem; }
 
 p { font-size: .9rem; line-height: 1.6; margin-bottom: 1rem; }
 
@@ -78,27 +79,29 @@ a:hover { color: var(--accent); text-decoration: underline; }
 .contact-item a { overflow-wrap: anywhere; }
 
 .skill-group { margin-bottom: 1.2rem; }
-.skill-title { font-weight: 600; font-size: .85rem; color: var(--primary); margin-bottom: .4rem; }
+.skill-title { font-weight: var(--weight-semibold); font-size: .85rem; color: var(--primary); margin-bottom: .4rem; }
 .skill-list { font-size: .85rem; color: var(--text-muted); line-height: 1.4; }
 
 .experience-item { margin-bottom: 1rem; }
 .exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
-.company { font-weight: 600; color: var(--primary); font-size: .95rem; margin-bottom: .5rem; }
-.company .via { font-weight: 500; color: var(--text-main); }
-.date { font-size: .85rem; color: var(--text-muted); font-weight: 500; }
+.company { font-weight: var(--weight-semibold); color: var(--primary); font-size: .95rem; margin-bottom: .5rem; }
+.company .via { font-weight: var(--weight-medium); color: var(--text-main); }
+.date { font-size: .85rem; color: var(--text-muted); font-weight: var(--weight-medium); }
+strong { font-weight: var(--weight-bold); }
 
 ul { list-style: none; }
 li { font-size: .85rem; line-height: 1.5; margin-bottom: .3rem; position: relative; padding-left: 1.2rem; }
 li::before { content: "\2022"; color: var(--accent); font-weight: bold; position: absolute; left: 0; top: 0; }
 
-.tech-stack { font-size: .8rem; color: var(--primary); font-weight: 500; margin-top: .6rem; }
+.tech-stack { font-size: .8rem; color: var(--primary); font-weight: var(--weight-medium); margin-top: .6rem; }
 .other { margin-bottom: 0; }
 .other li { margin-bottom: .3rem; }
 
-a.project { font-weight: 600; color: var(--primary); }
+a.project { font-weight: var(--weight-semibold); color: var(--primary); }
 
 /* Switch to the other version: a pill in the bottom-right margin, on screen only, never on paper.
-   Sizes are fixed pixels on purpose: the pill must not grow with the window. */
+   Sizes are fixed pixels on purpose: the pill must not grow with the window, nor with its label
+   («LinkedIn version» is longer than «A4 version»): both pills have one width and centre their label. */
 .version-nav { width: 210mm; }
 .version-switch {
   position: fixed;
@@ -107,8 +110,9 @@ a.project { font-weight: 600; color: var(--primary); }
   z-index: 10;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  width: auto;
+  width: 164px;
   height: 36px;
   padding: 0 14px 0 12px;
   border: 1px solid var(--line);
@@ -132,14 +136,14 @@ a.project { font-weight: 600; color: var(--primary); }
 /* Below 940px no margin is left: the pill stops floating and sits under the sheet, label back. */
 @media screen and (max-width: 939px) {
   .version-nav { width: 210mm; display: flex; justify-content: flex-end; margin-top: 14px; }
-  .version-switch { position: static; width: auto; padding: 0 14px 0 12px; }
+  .version-switch { position: static; width: 164px; padding: 0 14px 0 12px; }
   .version-switch-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 }
 
 /* Phones show the 794px sheet at about half size: a bigger pill keeps a finger-sized target. */
 @media screen and (max-width: 939px) and (pointer: coarse) {
   .version-nav { padding-right: 24px; }
-  .version-switch { height: 88px; gap: 18px; padding: 0 34px 0 28px; font-size: 30px; }
+  .version-switch { width: 372px; height: 88px; gap: 18px; padding: 0 34px 0 28px; font-size: 30px; }
   .version-switch svg { width: 36px; height: 36px; }
 }
 
