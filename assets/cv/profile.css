@@ -5,36 +5,25 @@
 
 .resume-container.long { flex-direction: column; }
 
-/* The grid of the one-page CV, kept on the long sheet so nothing moves when you switch:
-   - the name sits where the sidebar puts it (1.5rem from the left edge, 2rem from the top);
-   - the text runs in the column of the short CV's main content (from 32% of the sheet + 2rem, to 2rem from
-     the right edge), so a line is as long as on the short CV and not a whole sheet wide;
-   - the strip on the left, under the sidebar's width, holds the dates: the eye scans the years down one edge. */
-.long {
-  --rail: calc(67.2mm - 1.5rem);  /* 67.2mm = the sidebar, 32% of 210mm */
-  --gutter: 2rem;
-}
-.long .main-content { width: 100%; padding: 2rem 2rem 2rem 1.5rem; }
-/* Headings and text start on the column; the strip stays a calm margin that only carries the dates. */
-.long .main-content > section > :not(.experience-item) { margin-left: calc(var(--rail) + var(--gutter)); }
+/* The layout of a LinkedIn profile, in the one-page CV's type and colours: every section is a full-width block under
+   its title, flush with the name; an entry reads as role, company, dates, then place; a quiet dotted line divides
+   entries. No side column: dates sit under the role, as on LinkedIn. */
+.long .main-content { width: 100%; padding: 2rem 1.5rem 2rem 1.5rem; }
 
-.long .experience-item {
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  column-gap: var(--gutter);
-  align-items: start;
-  margin-bottom: 0;
-  padding: 1.1rem 0;
-}
-.long .experience-item > *, .long .exp-header > * { grid-column: 2; }
+.long .experience-item { display: flex; flex-direction: column; margin-bottom: 0; padding: 1.1rem 0; }
+.long .experience-item > * { order: 5; }
 .long .exp-header { display: contents; }
-.long .exp-header h3 { grid-row: 1; align-self: baseline; }
-.long .exp-header .date { grid-column: 1; grid-row: 1; align-self: baseline; }
-.long .company { margin-bottom: .2rem; }
-.long .company + .skill-list { grid-column: 1; grid-row: 2 / span 6; margin-bottom: 0; }
-/* Between two positions, the quiet dotted line LinkedIn draws between entries; never above the first one. */
+.long .exp-header h3 { order: 1; margin-bottom: .1rem; }
+.long .company { order: 2; margin-bottom: .1rem; }
+.long .exp-header .date { order: 3; margin-bottom: .1rem; }
+.long .company + .skill-list { order: 4; margin-bottom: .5rem; }
 .long .experience-item + .experience-item { border-top: 1px dotted var(--line); }
 .long section > h2 + .experience-item { padding-top: .2rem; }
+
+/* Featured reads as a row of cards, as on LinkedIn. */
+.long #featured ul { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0 0 1rem; list-style: none; }
+.long #featured li { margin: 0; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg-sidebar); }
+.long #featured li::before { content: none; }
 
 .profile-head {
   padding: 2rem 1.5rem 1.2rem;

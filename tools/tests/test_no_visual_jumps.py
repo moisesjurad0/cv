@@ -30,11 +30,13 @@ prose:r('.main-content > p, #about .field-text'),bullets:r('.experience-item ul,
 weights:{h1:cs('main h1','fontWeight'),h3:cs('.exp-header h3','fontWeight'),company:cs('.company','fontWeight'),
 skillTitle:cs('.skill-title','fontWeight')},
 separators:items.map(function(e){var c=getComputedStyle(e);return [c.borderTopStyle,c.borderTopWidth];}),
-footer:!!document.querySelector('.site-footer')};
+footer:!!document.querySelector('.site-footer'),
+flush:{about:[r('#about h2'),r('#about .field-text')],featured:[r('#featured h2'),r('#featured ul')],skills:[r('#skills h2'),r('#skills .chips')],
+languages:[r('#languages h2'),r('#languages ul')]},dateLine:(function(){var i=document.querySelector('#experience .experience-item');if(!i||!i.querySelector('h3')||!i.querySelector('.date'))return null;var h=i.querySelector('h3').getBoundingClientRect(),d=i.querySelector('.date').getBoundingClientRect();return {h3X:h.left,h3Y:h.top,dateX:d.left,dateY:d.top};}())};
 var o=document.createElement('pre');o.id='__out';o.textContent=JSON.stringify(out);document.body.appendChild(o);}());</script>"""
 
 # (label, window width, phone: the coarse-pointer rules forced on)
-WINDOWS = [("wide", 1280, False), ("icon", 1100, False), ("under", 900, False), ("phone", 800, True)]
+WINDOWS = [("wide", 1280, False), ("narrow", 412, False), ("icon", 1100, False), ("under", 900, False), ("phone", 800, True)]
 
 
 @pytest.fixture(scope="module")
@@ -113,12 +115,10 @@ def test_the_scrollbar_never_moves_the_sheet(geo, dark):
 
 
 @THEMES
-def test_the_long_text_column_has_the_measure_of_the_short_cv(geo, dark):
-    short, long_ = geo["short", "wide", dark], geo["long", "wide", dark]
-    for key in ("prose", "bullets"):
-        assert round(long_[key]["x"]) == round(short[key]["x"]), key
-        assert abs(long_[key]["w"] - short[key]["w"]) <= 1, key
-
+def test_the_long_text_is_wider_than_the_short_cv_column(geo, dark):
+    # Moi (21-12): the long version follows a real LinkedIn profile, not the A4 grid: text spans the sheet.
+    short, long_ = geo["short", "wide", dark]["bullets"], geo["long", "wide", dark]["bullets"]
+    assert long_["x"] < short["x"] and long_["w"] > short["w"]
 
 def test_positions_are_divided_by_a_quiet_line(geo):
     seps = geo["long", "wide", False]["separators"]
@@ -142,3 +142,21 @@ def test_the_dark_short_cv_is_still_exactly_one_a4_page(geo):
     a4 = 297 / 25.4 * 96
     for dark in (False, True):
         assert abs(geo["short", "wide", dark]["sheet"]["h"] - a4) < 1, "dark" if dark else "light"
+
+
+@THEMES
+@pytest.mark.parametrize("label", ["wide", "narrow"])
+def test_sections_without_dates_span_the_full_width_like_their_title(geo, dark, label):
+    # Moi (21-12): «la seccion About se ve mal con ese huecaso en el lado izquierdo», «Featured tambien».
+    if dark and label != "wide":
+        pytest.skip("dark is measured at the wide window")
+    long_ = geo["long", label, dark]
+    for name, (title, body) in long_["flush"].items():
+        assert abs(title["x"] - long_["name"]["x"]) <= 2, f"{name}: the title sits {title['x'] - long_['name']['x']:.0f}px right of the sheet's left edge"
+        assert abs(body["x"] - title["x"]) <= 2, f"{name}: content starts {body['x'] - title['x']:.0f}px right of its title"
+
+
+@THEMES
+def test_each_role_has_its_dates_under_it_and_no_side_column(geo, dark):
+    line = geo["long", "wide", dark]["dateLine"]
+    assert line["dateY"] > line["h3Y"] + 10 and abs(line["dateX"] - line["h3X"]) <= 2, line
