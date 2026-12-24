@@ -1,100 +1,95 @@
-# CV of Moises Jurado
+<div align="center">
 
-Two versions of the same CV, built with Jekyll and served by GitHub Pages. Everything on the site comes from one
-data file.
+<img src="docs/logo.svg" width="96" alt="cv mark">
+
+# cv
+
+**Two versions of one CV, from one data file.**
+A one-page A4 CV and a long LinkedIn-style version, both built by Jekyll and served by GitHub Pages from the same YAML.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Jekyll](https://img.shields.io/badge/Jekyll-GitHub%20Pages-CC0000.svg)](https://jekyllrb.com)
+[![Site](https://github.com/moisesjurad0/cv/actions/workflows/site.yml/badge.svg)](https://github.com/moisesjurad0/cv/actions/workflows/site.yml)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+English | [Español](README.es.md)
+
+</div>
+
+---
+
+## Why
+
+A CV that lives in two places drifts: the page says one thing, the LinkedIn profile another, and nobody remembers which is right. Here every text lives once, in `_data/profile.yml`, shaped like LinkedIn's editor. The one-page CV and the long version are both views of that file.
+
+> One source of truth, two sheets. To change a text, edit one record.
+
+## How it works
+
+```mermaid
+flowchart LR
+    P["_data/profile.yml<br/>the single source"] --> L["/cv/linkedin-version/<br/>long version<br/>every field"]
+    P --> S["/cv/<br/>one-page A4<br/>blocks picked by id"]
+    C["_data/cv.yml<br/>layout of the one page"] --> S
+    F["/cv/full/<br/>old address"] -. redirect, meta refresh .-> L
+```
+
+`cv.yml` is only a list of ids of blocks of `profile.yml`; a block can carry a `short:` override for the one-page sheet. The long data never reads `cv.yml` or any `short:`.
 
 | Version | URL | What it is |
 |---|---|---|
 | One page (A4, the default) | `/cv/` | built from references to blocks of the full data |
 | Long version (LinkedIn version) | `/cv/linkedin-version/` (and `/print`) | every field, with a character counter and a Copy button |
 
-`/cv/full/` and `/cv/full/print` still work: they redirect to the full profile (GitHub Pages cannot answer a 301, so
-they use a meta refresh, a canonical link and `location.replace`).
+## Quick start
 
-## Where the content lives
+Needs Python 3 (Node for two tests; Ruby only for the real build, which CI runs).
 
-- `_data/profile.yml` is the single source. One record per position, certification, project and so on, shaped like
-  LinkedIn's editor. A value of `null` means only the owner knows it: it is never published and shows only in the work
-  view (add `#edit` to the address of the full profile).
-- `_data/linkedin_limits.yml` has each field limit with its source and whether LinkedIn confirms it. A limit marked
-  `confirmed: false` shows as `~220` on the page.
-- `_data/cv.yml` is the layout of the one-page CV: a list of ids of blocks of `profile.yml`. A block can carry a
-  `short:` override next to its long text; without one the one-page CV uses the long text. The long data never reads
-  `cv.yml` or any `short:` (a test renders the full profile with both removed and compares).
-
-To change a text, edit `profile.yml`. To make the one-page CV say something different from the long text, add or change
-that block's `short:`. To add a block to the one-page CV, add its id to the list in `cv.yml`.
-
-## Checks
-
-```
+```bash
 python -m pip install -r tools/requirements.txt
 python -I tools/check_profile.py          # schema, limits, references of the one-page CV; exit 1 on a problem
-python -m pytest tools/tests -q           # needs Node for two tests; no Ruby needed
+python -m pytest tools/tests -q           # renders the site offline, no Ruby needed
+bundle exec jekyll serve                  # optional: the real build, then print /cv/ to PDF
 ```
 
-The tests render the site with a small offline Liquid renderer (`tools/tests/jekyll_lite.py`), so the data, the
-templates and the text of the one-page CV are tested without Ruby. The real build (Bundler, Jekyll 4.4) runs in CI.
-`tools/tests/fixtures/` holds the text the one-page CV had when it was migrated (2026-12-21) and the length and SHA-256
-of every old text; when the CV content is edited on purpose, update them in the same commit.
+The one-page version must print as exactly one A4 page: print `/cv/` to PDF after every edit that changes its text.
 
-The one-page version must print as exactly one A4 page. Build the site (`bundle exec jekyll serve`) and print `/cv/` to PDF after
-every edit that changes its text.
+## FAQ
 
-## Look
+**Does it collect anything?**
+No analytics and no forms. The pages load the Outfit and Inter fonts from Google Fonts (`_includes/fonts.html`); the rest is served from this site.
 
-Colours live in `assets/cv/theme.css`: a light set for screen and paper, and a dark set inside
-`@media screen and (prefers-color-scheme: dark)`. The one-page CV, the full profile, the documented CV and the 404
-page follow the system theme, and a print or a PDF always comes out white, because paper is not `screen`. The other
-stylesheets (`cv.css`, `profile.css`, `deadlink.css`, `tools/viewer.css`) use only those variables; a test fails on any
-other colour and on any text below 4.5 contrast. Type weights are variables too (`--weight-bold`, `--weight-semibold`,
-`--weight-medium`): the dark set drops each one step, because light text on a dark ground looks heavier and blurs.
+**What is the documented CV?**
+A third version: the one-page CV followed by supporting documents. It is published only as encrypted data, and each recipient gets a secret link that can expire or be revoked. See [docs/documented-cv.md](docs/documented-cv.md).
 
-The one-page CV links to the long version with a pill labelled «LinkedIn version», fixed at the bottom-right (`.version-switch`), hidden on paper; the long version has the same pill labelled «A4 version», pointing back. The long version is the same sheet (cv.css, theme.css) grown taller; a test compares the computed style of equivalent elements in both, light and dark.
-It shows icon and label from 1200 px of window width, only the icon from 940 px, and below that it sits under the sheet.
-Both pills have one fixed width whatever their label, and the page reserves the scrollbar gutter, so switching versions
-moves nothing: the long sheet keeps the short CV's grid (the name at the sidebar's padding, the text in the main
-column's measure, the dates in a strip under the sidebar's width) and a test checks that geometry in Chrome.
+**Does it follow the system theme?**
+Yes: light or dark on screen, and always white on paper. See [docs/guide.md](docs/guide.md#look).
 
-## Pipeline
+**When should I not use it?**
+If you only need one CV and no LinkedIn text to paste, a single document is simpler. This repository holds one person's CV: the content is his, so you can fork the code, not the text.
 
-`.github/workflows/site.yml`:
+## Documentation
 
-1. `check` (no secrets, runs on pull requests too): data check, tests, Jekyll build with the path GitHub reports,
-   internal link check.
-2. `package` and `deploy` (only `main`): documented CV links with the key of the `github-pages` environment, then Pages.
-3. `smoke`: the five public pages must carry this commit's `build-commit` marker (a bare 200 can be a cached old page).
-4. `release` (tags `v*`): the site as `.7z` with its SHA-256 and generated notes. Tag a version when you finish pasting
-   into LinkedIn: the difference between the last version and `main` is what is left to paste.
-5. `external-links` (Mondays): warns about dead external links without blocking; the LinkedIn domain is skipped because
-   it answers 999 to programs.
-6. `keepalive`: re-enables the workflow on each scheduled run so GitHub's 60-day pause never starts.
+- [docs/design/overview.md](docs/design/overview.md): goals, requirements, architecture, failure modes, how it is tested
+- [docs/adr/](docs/adr/): why it is built this way (0001 to 0005)
+- [docs/guide.md](docs/guide.md): where the content lives, checks, look, pipeline
+- [docs/documented-cv.md](docs/documented-cv.md): the encrypted private links
+- [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md) · [CHANGELOG](CHANGELOG.md)
 
-Settings (once): Pages source "GitHub Actions"; the secret `CV_DOC_MASTER_KEY` in the `github-pages` environment, with
-deployment branches limited to `main`.
+## Contributing
 
-## Documented CV (private links)
+Issues and pull requests that improve the code, the checks or the docs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-A third version: the one-page CV followed by supporting documents, easy to print. It lives in this public repo but only
-as encrypted data (`documentado/docs.enc`, `documentado/links.enc`, AES-256-GCM). Each recipient gets a secret link
-`https://moisesjurad0.github.io/cv/d/<id>/#k=<key>`; the key is in the URL fragment, so it never reaches the server.
+## About the author
 
-Put `CV_DOC_MASTER_KEY` (base64, 32 bytes) in the environment (or pass `--env-file`). Run everything as
-`python -I tools/cvdoc.py ...`.
+**Moises Jurado** is a Python, backend and DevOps engineer. This is his CV, built as code so that it is tested like code.
 
-```
-cvdoc.py doc add scan.png            # .html, .png/.jpg/.gif/.webp or .txt; images are embedded
-cvdoc.py doc list | doc remove <id>
-cvdoc.py link add --para "Acme HR" --comentario "interview 12-Jan" --vence 2027-02-01
-cvdoc.py link list                   # para, comentario, vence, status and the full URL
-cvdoc.py link revoke <id>
-```
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-moisesjurad0-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/moisesjurad0/)
+[![Credly](https://img.shields.io/badge/Credly-certifications-FF6B00?logo=credly&logoColor=white)](https://www.credly.com/users/moisesjurad0)
+[![GitHub](https://img.shields.io/badge/GitHub-moisesjurad0-181717?logo=github&logoColor=white)](https://github.com/moisesjurad0)
 
-Commit only `documentado/*.enc`; keep plaintext documents out of the repo (`documentado/plain/` is ignored).
-`vence` is inclusive, in Lima time (UTC-5). Expired and revoked links are simply not generated, so their URLs return
-404, and `404.html` shows the message and redirects to the one-page CV after about 8 seconds. Run `link prune` to also
-delete expired entries from `links.enc`.
+**Also by the same author:** [design-and-ship](https://github.com/moisesjurad0/design-and-ship) · [panoptic-board](https://github.com/moisesjurad0/panoptic-board) · [portfolio](https://github.com/moisesjurad0/moisesjurad0.github.io)
 
-## Licence
+## License
 
-Code: MIT (`LICENSE`). The content of the CV is the author's own and is not covered by it.
+Code: [MIT](LICENSE) © Moises Jurado. The content of the CV is the author's own and is not covered by it.
