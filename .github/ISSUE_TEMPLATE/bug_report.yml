@@ -1,0 +1,21 @@
+name: Bug report
+description: A page renders badly, a check misbehaves or a link is dead
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or file
+      placeholder: "/cv/linkedin-version/ or tools/check_profile.py"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Browser, theme (light or dark) and window width, or the command you ran. Remove anything private.
