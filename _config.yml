@@ -23,6 +23,12 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - README.es.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - SECURITY.md
+  - CODE_OF_CONDUCT.md
+  - docs
   - LICENSE
   - node_modules
   - vendor
