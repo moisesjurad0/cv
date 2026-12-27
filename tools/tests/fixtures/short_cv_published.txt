@@ -67,7 +67,7 @@ Telefónica
 • via Indra
 Built Python RPA bots (Selenium, Pandas) for telecom claim processes before Osiptel and Indecopi.
 Technical lead: owned production deployments, monitoring and troubleshooting, and trained the team in DevOps practices.
-Ran scheduled jobs on Kubernetes, in a basic setup.
+Ran scheduled jobs on Kubernetes.
 Tech: Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Linux
 Technical Leader & Software Developer
 Oct 2018 - Nov 2020

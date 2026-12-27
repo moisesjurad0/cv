@@ -188,7 +188,7 @@ experience:
       - Mentored teammates and ran DevOps training sessions for the team.
       - Managed the code repositories and proposed process improvements to stakeholders.
       - Worked with Blue Prism and its .NET modules (C# and Visual Basic).
-      - Ran scheduled jobs on Kubernetes, in a basic setup.
+      - Ran scheduled jobs on Kubernetes.
 
       Stack: Python, Selenium, Requests, Pandas, Beautiful Soup, pysftp, SQLAlchemy, SQL Server, Docker, Kubernetes, Blue Prism, AWK.
 
@@ -210,7 +210,7 @@ experience:
       bullets:
         - "Built Python RPA bots (Selenium, Pandas) for telecom claim processes before Osiptel and Indecopi."
         - "Technical lead: owned production deployments, monitoring and troubleshooting, and trained the team in DevOps practices."
-        - "Ran scheduled jobs on Kubernetes, in a basic setup."
+        - "Ran scheduled jobs on Kubernetes."
       tech: "Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Linux"
   - id: "hitss"
     title: "Technical Leader"

@@ -8,7 +8,7 @@ import jekyll_lite
 from conftest import REPO
 
 HEADLINE = "Python Developer · AI Agents · LLM"
-KUBERNETES = "Ran scheduled jobs on Kubernetes, in a basic setup."
+KUBERNETES = "Ran scheduled jobs on Kubernetes."
 OLD_TITLES = ("Python Engineer", "Python Backend Engineer", "AI Engineer")
 
 
