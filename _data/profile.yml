@@ -12,11 +12,10 @@
 intro:
   first_name: "Moises"
   last_name: "Jurado"
-  headline: "Python Engineer | Backend | DevOps | FastAPI · Azure · AWS · Terraform · CI/CD | APIs and event-driven automation"
+  headline: "Python Developer · AI Agents · LLM"
   headline_alternatives:
-    - "Python Engineer | Backend | DevOps | FastAPI, SQLAlchemy, Azure, AWS, Docker, Terraform"
-    - "Python Backend Engineer (FastAPI · Azure · AWS) | DevOps and infrastructure as code | Open source: panoptic-board"
-    - "Python Engineer | Backend | DevOps"
+    - "Python Developer · AI Agents · LLM | FastAPI, SQLAlchemy, Azure, AWS, Docker, Terraform"
+    - "Python Developer · AI Agents · LLM | DevOps and infrastructure as code | Open source: panoptic-board"
   location: null
   industry: null
   timezone: "America/Lima"
@@ -30,15 +29,15 @@ intro:
     hackerrank: "moisesjurad0"
     leetcode: "moisesjurad0"
   short:
-    headline: "Python Engineer | Backend | DevOps"
+    headline: "Python Developer · AI Agents · LLM"
 
 about:
   text: |-
-    I build Python backends and the road they ship on. I'm a backend engineer with 13+ years in software: I design REST APIs and event-driven automation with FastAPI on Azure and AWS, and I own the delivery path too, from CI/CD to infrastructure as code.
+    I build AI agents and the Python backends they run on. I'm a Python developer with a backend core and 13+ years in software: I design agents, REST APIs and event-driven automation on Azure and AWS, and I own the delivery path too, from CI/CD to infrastructure as code.
 
-    What I do today
+    At Grupo UNACEM
 
-    At Grupo UNACEM I build the APIs and the data model of the Inventories backend behind the Progresolplus platform. I run Python services on Azure (App Service, Functions, Logic Apps, Azure SQL), administer Azure DevOps for the project repositories and manage Azure resources with Terraform.
+    I built AI agents with LangGraph and the Claude Agent SDK on Azure AI Foundry, with a person approving the steps that matter. I also built the APIs and the data model of the Inventories backend behind the Progresolplus platform, and ran it all on Azure with Azure DevOps and Terraform.
 
     Where I come from
 
@@ -46,30 +45,30 @@ about:
 
     What I build in the open
 
-    - panoptic-board: a dashboard for people who run many AI agents. FastAPI, SQLAlchemy, SQLite and an MCP server on a hexagonal core, with 560+ tests.
+    - panoptic-board: a dashboard for people who run many AI agents. FastAPI, SQLAlchemy, SQLite and an MCP server on a hexagonal core, with 990+ tests.
     - design&ship: a Claude Code plugin for infrastructure changes. Measure first, design, get approval, then execute once.
 
     I work with AI coding agents every day (Claude Code: multi-agent orchestration, hooks, test-first delivery) and I hold them to the same rule I hold myself: nothing is done without a commit, a test run or a link that proves it.
 
     How I can help
 
-    Backend and platform work where Python, cloud and delivery meet. I'm based in Peru (UTC-5), I work in English and Spanish, and I'm comfortable in remote teams.
+    AI agents and backend work where Python, cloud and delivery meet. I work remotely from Peru (UTC-5), in English and Spanish.
 
-    Core stack: Python, FastAPI, SQLAlchemy, Pydantic, Pytest, PostgreSQL, Azure SQL, Azure (App Service, Functions, Logic Apps, Key Vault), AWS (Lambda, API Gateway, DynamoDB, SAM), Terraform, Docker, Kubernetes, Azure DevOps, GitHub Actions.
+    Core stack: Python, LangGraph, Claude Agent SDK, Azure AI Foundry, MCP, FastAPI, SQLAlchemy, Pydantic, Pytest, PostgreSQL, Azure SQL, Azure (App Service, Functions, Logic Apps, Key Vault), AWS (Lambda, API Gateway, DynamoDB, SAM), Terraform, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal projects), Azure DevOps, GitHub Actions.
 
     moises003@gmail.com · github.com/moisesjurad0
   top_skills:
     - "Python (Programming Language)"
-    - "FastAPI"
-    - "Back-End Web Development"
+    - "AI Agents"
+    - "Large Language Models (LLM)"
     - "Microsoft Azure"
-    - "CI/CD"
+    - "FastAPI"
   short:
     text: >-
-      Python backend engineer with 13+ years in software, the last six shipping Python to production.
-      I design REST APIs and event-driven automation on Azure and AWS, and I own the path to
-      production: CI/CD, containers and infrastructure as code. I also build open-source tooling for
-      teams that work with AI coding agents.
+      Python developer with a backend core and 13+ years in software. At Grupo UNACEM I built AI
+      agents (LangGraph, Claude Agent SDK, Azure AI Foundry) and the FastAPI Inventories backend
+      behind the Progresolplus platform, shipped with CI/CD and Terraform on Azure. I also publish open-source
+      tooling for AI coding agents (panoptic-board, 990+ tests).
 
 featured:
   - title: "CV (one page)"
@@ -94,25 +93,26 @@ experience:
     description: |-
       Backend and DevOps work for a cement and building-materials group. I joined through Digicem, which was later absorbed by Grupo UNACEM.
 
+      - Built AI agents with LangGraph and the Claude Agent SDK, running as Azure AI Foundry hosted agents: agent state persisted in Foundry and a human-approval step in the flow.
       - Built the REST APIs and database schemas of the Inventories backend with FastAPI, SQLAlchemy and SQLModel. The service supports Progresolplus, the flagship platform.
       - Designed an event-driven pipeline that centralized cement-bag orders. Azure Logic Apps captures each incoming order email, FastAPI on Azure Functions processes it and Azure SQL stores it.
-      - Deploy and operate Python backend applications on Azure App Service.
+      - Deployed and operated Python backend applications on Azure App Service.
       - Built data-extraction tools with Requests and Beautiful Soup, and automated PDF generation with WeasyPrint.
-      - Administer Azure DevOps for the project repositories: CI/CD pipelines, releases and approvals.
-      - Manage Azure resources as code with Terraform: role assignments, Storage and backup policies, with secrets in Azure Key Vault.
-      - Provisioned and configured the Azure Service Bus messaging infrastructure with Terraform and handed it over to a teammate who built on it; I know how it works.
-      - Work with Azure AI Foundry: hosted agents, with agent state (threads) persisted in Foundry.
-      - Work with the Claude Agent SDK (formerly the Claude Code SDK) to build agents.
-      - Keep architecture and decisions documented as code with Markdown, Mermaid and Marp.
+      - Ran CI/CD on Azure DevOps for the project repositories: pipelines, releases and approvals.
+      - Managed Azure resources as code with Terraform: role assignments, Storage and backup policies, with secrets in Azure Key Vault.
+      - Provisioned and configured the Azure Service Bus messaging infrastructure with Terraform and handed it over to the teammate who built on it.
+      - Kept architecture and decisions documented as code with Markdown, Mermaid and Marp.
 
-      Stack: Python, FastAPI, SQLAlchemy, SQLModel, Requests, Beautiful Soup, WeasyPrint, Azure SQL, Azure App Service, Azure Functions, Azure Logic Apps, Azure Key Vault, Azure Service Bus, Azure AI Foundry, Claude Agent SDK, Azure DevOps, Terraform, Docker, Docker Compose.
+      Stack: Python, FastAPI, SQLAlchemy, SQLModel, Requests, Beautiful Soup, WeasyPrint, Azure SQL, Azure App Service, Azure Functions, Azure Logic Apps, Azure Key Vault, Azure Service Bus, Azure AI Foundry, LangGraph, Claude Agent SDK, Azure DevOps, Terraform, Docker, Docker Compose.
 
       Process: Agile, Scrum.
     skills:
       - "Python (Programming Language)"
+      - "AI Agents"
+      - "Large Language Models (LLM)"
+      - "Microsoft Azure"
       - "FastAPI"
       - "SQLAlchemy"
-      - "Microsoft Azure"
       - "Azure Functions"
       - "Azure DevOps"
       - "Terraform"
@@ -128,12 +128,12 @@ experience:
     short:
       via: "joined via Digicem"
       bullets:
+        - "Built AI agents with LangGraph, the Claude Agent SDK and Azure AI Foundry, with persisted state and human approval."
         - "Built the REST APIs and database schemas (FastAPI, SQLAlchemy, SQLModel) of the Inventories backend behind the flagship Progresolplus platform."
         - "Designed an event-driven pipeline that centralized cement-bag orders: Azure Logic Apps captures each order email and FastAPI on Azure Functions loads it into Azure SQL."
-        - "Deploy and operate Python services on Azure App Service; built data-extraction tools and automated PDF generation (WeasyPrint)."
-        - "Administer Azure DevOps (CI/CD pipelines, releases, approvals) and manage Azure resources with Terraform; provisioned Azure Service Bus and handed it over to the team using it."
-        - "Work with Azure AI Foundry hosted agents (state kept in Foundry) and the Claude Agent SDK."
-      tech: "Python, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform"
+        - "Ran CI/CD on Azure DevOps and managed Azure resources as code with Terraform."
+        - "Deployed and operated Python services on Azure App Service; built data-extraction and PDF tools."
+      tech: "Python, LangGraph, Claude Agent SDK, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform"
   - id: "self-employed"
     title: "Python Developer"
     employment_type: null
@@ -148,21 +148,21 @@ experience:
       - Built REST APIs with FastAPI, SQLAlchemy and PostgreSQL, containerized with Docker.
       - Shipped a serverless API on AWS: FastAPI on Lambda behind API Gateway, with DynamoDB, defined with AWS SAM (CloudFormation) and deployed from GitHub Actions behind a SonarCloud quality gate.
       - Automated browser workflows and data extraction with Selenium, Playwright and Scrapy, packaged in Docker images.
-      - Provisioned AWS infrastructure with Terraform: VPC, ECS cluster and services, and EC2.
-      - Practised GitOps on Kubernetes: Helm charts deployed by Argo CD with the app-of-apps pattern.
+      - In personal projects, provisioned AWS infrastructure with Terraform: a VPC and an EC2 host that runs a scraper bot in Docker.
+      - In personal projects, practised GitOps on local Kubernetes clusters: Helm charts deployed by Argo CD with the app-of-apps pattern.
       - Earned three credentials during the year: Professional Scrum Developer I, Microsoft Azure Fundamentals and AWS Cloud Quest: Cloud Practitioner.
 
       Stack: Python, FastAPI, SQLAlchemy, PostgreSQL, Selenium, Playwright, Scrapy, Docker, GitHub Actions, AWS SAM, AWS Lambda, API Gateway, DynamoDB, Terraform, Kubernetes, Helm, Argo CD.
     skills:
       - "Python (Programming Language)"
+      - "Amazon Web Services (AWS)"
+      - "Terraform"
+      - "Kubernetes"
       - "FastAPI"
       - "PostgreSQL"
-      - "Amazon Web Services (AWS)"
       - "AWS Lambda"
       - "GitHub Actions"
       - "Docker"
-      - "Kubernetes"
-      - "Terraform"
     open_data:
       - "FastAPI and PostgreSQL API: who it was for and where it ran"
       - "Client work of the year that can be named"
@@ -170,6 +170,7 @@ experience:
       bullets:
         - "Built a REST API with FastAPI, SQLAlchemy and PostgreSQL, containerized with Docker and deployed on Microsoft Azure."
         - "Shipped a serverless API on AWS (FastAPI on Lambda, API Gateway, DynamoDB) with AWS SAM, deployed from GitHub Actions behind a SonarCloud quality gate."
+        - "In personal projects: Terraform on AWS (a VPC, an EC2 host) and GitOps on local Kubernetes with Helm and Argo CD."
       tech: "Python, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS SAM, Terraform, Kubernetes, Argo CD"
   - id: "indra"
     title: "Lean RPA Analyst"
@@ -182,23 +183,24 @@ experience:
     description: |-
       Client: Telefónica del Perú (telecom). Automation for the Claims team.
 
-      - Designed and built Python RPA bots (Selenium, Requests, Pandas) that automated complex claim processes before the telecom regulator and the consumer-protection agency (Osiptel, Indecopi).
+      - Designed and built Python RPA bots (Selenium, Requests, Pandas) that automated claim processes before the telecom regulator (Osiptel) and the consumer-protection agency (Indecopi).
       - Acted as technical lead: owned production deployments, monitoring and troubleshooting.
       - Mentored teammates and ran DevOps training sessions for the team.
       - Managed the code repositories and proposed process improvements to stakeholders.
       - Worked with Blue Prism and its .NET modules (C# and Visual Basic).
+      - Ran scheduled jobs on Kubernetes, in a basic setup.
 
       Stack: Python, Selenium, Requests, Pandas, Beautiful Soup, pysftp, SQLAlchemy, SQL Server, Docker, Kubernetes, Blue Prism, AWK.
 
       Tools: Git, Bitbucket Pipelines, SonarCloud, Postman, Jira, Splunk. Process: Scrum.
     skills:
       - "Python (Programming Language)"
-      - "Robotic Process Automation (RPA)"
-      - "Selenium"
-      - "Pandas"
-      - "Microsoft SQL Server"
       - "Docker"
       - "Technical Leadership"
+      - "Pandas"
+      - "Robotic Process Automation (RPA)"
+      - "Selenium"
+      - "Microsoft SQL Server"
     open_data:
       - "Number of bots in production, and cases per month or hours saved"
       - "Size of the team you led and trained"
@@ -206,8 +208,9 @@ experience:
       company: "Telefónica"
       via: "via Indra"
       bullets:
-        - "Built Python RPA bots that automated complex telecom claim processes (Osiptel, Indecopi) for the Claims team."
+        - "Built Python RPA bots (Selenium, Pandas) for telecom claim processes before Osiptel and Indecopi."
         - "Technical lead: owned production deployments, monitoring and troubleshooting, and trained the team in DevOps practices."
+        - "Ran scheduled jobs on Kubernetes, in a basic setup."
       tech: "Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Linux"
   - id: "hitss"
     title: "Technical Leader"
@@ -234,12 +237,12 @@ experience:
       Process: Scrum and Waterfall.
     skills:
       - "Technical Leadership"
+      - "Event-Driven Architecture"
+      - "Release Management"
       - "Java"
       - "Spring Framework"
       - "Oracle WebLogic"
       - "PL/SQL"
-      - "Event-Driven Architecture"
-      - "Release Management"
     open_data:
       - "Team size"
       - "EAI integration: how much load it removed from the intelligent network"
@@ -251,8 +254,8 @@ experience:
       end: "2020-11"
       bullets:
         - "Promoted to Technical Leader after one year; led the team delivering real-time notification features for prepaid customers."
-        - "Developed features for the Automatic Mobile Notifications engine, which generated about US$15M in monthly revenue."
-        - "Implemented recharge notifications behind campaigns such as \"Triple your balance\"."
+        - "Delivered features of the Automatic Mobile Notifications engine, a channel that generated about US$15M in monthly revenue."
+        - "Delivered the Recharge, \"Triple your phone credit\" and \"Upgrade at data depletion\" notifications."
       tech: "Java, Spring, JMS, Oracle WebLogic, Oracle Database, Linux scripting"
   - id: "mdp-claro"
     title: "Software Developer"
@@ -324,10 +327,10 @@ experience:
     skills:
       - "C#"
       - "ASP.NET MVC"
-      - "NHibernate"
-      - "PL/SQL"
-      - "IBM WebSphere MQ"
       - "Git"
+      - "IBM WebSphere MQ"
+      - "PL/SQL"
+      - "NHibernate"
     open_data: []
   - id: "cosapi"
     title: "Software Developer"
@@ -452,13 +455,13 @@ licenses:
 projects:
   - id: "panoptic-board"
     name: "panoptic-board"
-    description: "One page for the person who runs many AI agents. Python, FastAPI, SQLAlchemy, SQLite and an MCP server on a hexagonal, CQRS core whose layer rules are enforced in CI. 560+ tests on Linux, Windows and macOS. MIT licence."
+    description: "One page for the person who runs many AI agents. Python, FastAPI, SQLAlchemy, SQLite and an MCP server on a hexagonal, CQRS core whose layer rules are enforced in CI. 990+ tests on Linux, Windows and macOS. MIT licence."
     url: "https://github.com/moisesjurad0/panoptic-board"
     skills: []
     start: null
     end: null
     short:
-      description: "open-source dashboard for people who run many AI agents (FastAPI, SQLAlchemy, SQLite, MCP server; hexagonal core, 560+ tests)."
+      description: "open-source dashboard for people who run many AI agents (FastAPI, SQLAlchemy, SQLite, MCP server; hexagonal core, 990+ tests)."
   - id: "design-and-ship"
     name: "design&ship"
     description: "A Claude Code plugin for infrastructure and multi-repository changes: measure first, design, get a GO, then execute in one clean batch. MIT licence."
@@ -477,14 +480,14 @@ projects:
     end: null
   - id: "aws-terraform"
     name: "AWS infrastructure with Terraform"
-    description: "VPC, ECS cluster and services, and EC2, as code."
+    description: "An AWS EC2 host as code: security group, SSH key and a cloud-init script that starts the scraper bot in Docker."
     url: "https://github.com/moisesjurad0/scraper.quiz01.terraform"
     skills: []
     start: null
     end: null
   - id: "argocd-app-of-apps"
     name: "Argo CD app of apps"
-    description: "GitOps on Kubernetes with Helm charts and Argo CD."
+    description: "Personal practice: GitOps on a local Kubernetes cluster with Helm charts and Argo CD."
     url: "https://github.com/moisesjurad0/k8s-argoCD-app-of-apps-definition"
     skills: []
     start: null
@@ -494,9 +497,13 @@ projects_intro: "Open-source work, all public on GitHub."
 
 skills:
   - "Python (Programming Language)"
-  - "FastAPI"
-  - "Back-End Web Development"
+  - "AI Agents"
+  - "Large Language Models (LLM)"
   - "Microsoft Azure"
+  - "FastAPI"
+  - "LangGraph"
+  - "Anthropic Claude"
+  - "Back-End Web Development"
   - "CI/CD"
   - "SQLAlchemy"
   - "Azure Functions"
@@ -548,16 +555,16 @@ skill_groups:
       items: "FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Pandas, WeasyPrint"
   - id: "cloud"
     name: "Cloud"
-    items: "Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL, AI Foundry), Amazon Web Services (Lambda, API Gateway, DynamoDB, SAM, CloudFormation, ECS, EC2)"
+    items: "Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL, AI Foundry), Amazon Web Services (Lambda, API Gateway, DynamoDB, SAM, CloudFormation, EC2)"
     short:
       name: "Cloud (Azure / AWS)"
       items: "Azure App Service, Functions, Logic Apps, Key Vault, Service Bus · AWS Lambda, API Gateway, DynamoDB, SAM · Terraform"
   - id: "devops"
     name: "DevOps and infrastructure as code"
-    items: "Azure DevOps, GitHub Actions, Bitbucket Pipelines, CI/CD, Docker, Docker Compose, Kubernetes, Helm, Argo CD, Terraform, SonarCloud"
+    items: "Azure DevOps, GitHub Actions, Bitbucket Pipelines, CI/CD, Docker, Docker Compose, Kubernetes (scheduled jobs), Helm and Argo CD (personal projects), Terraform, SonarCloud"
     short:
       name: "DevOps & CI/CD"
-      items: "Azure DevOps, GitHub Actions, Docker, Kubernetes, Helm, Argo CD"
+      items: "Azure DevOps, GitHub Actions, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal)"
   - id: "databases"
     name: "Databases"
     items: "PostgreSQL, Azure SQL, Microsoft SQL Server, Oracle Database (PL/SQL), SQLite, DynamoDB"
@@ -571,11 +578,11 @@ skill_groups:
       name: "Architecture & API"
       items: "REST, OpenAPI, RFC 9457, Event-Driven, Hexagonal Architecture, CQRS, TDD"
   - id: "ai"
-    name: "AI-assisted engineering"
-    items: "Claude Code and Claude Agent SDK (multi-agent orchestration, hooks, plugins), Azure AI Foundry agents (hosted agents, agent state), Model Context Protocol (MCP) servers"
+    name: "AI agents"
+    items: "LangGraph, Claude Agent SDK and Claude Code (multi-agent orchestration, hooks, plugins), Azure AI Foundry agents (hosted agents, agent state), Model Context Protocol (MCP) servers"
     short:
-      name: "AI-Assisted Engineering"
-      items: "Claude Code and Agent SDK (multi-agent, hooks, plugins), Azure AI Foundry, MCP servers"
+      name: "AI Agents"
+      items: "LangGraph, Claude Agent SDK, Azure AI Foundry, MCP servers, Claude Code"
   - id: "earlier-stack"
     name: "Earlier stack"
     items: "Java, Spring, JMS, Oracle WebLogic, Oracle Service Bus, C#, ASP.NET MVC, WCF, Entity Framework, NHibernate, Blue Prism"

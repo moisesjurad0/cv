@@ -11,9 +11,9 @@ contact:
   - { icon: web, from: website }
   - { icon: pin, text: "Peru (UTC-5) · Remote" }
 
-skills: [python-backend, cloud, devops, databases, architecture, ai]
+skills: [ai, python-backend, cloud, devops, databases, architecture]
 languages: [spanish, english]
-certifications: [psd1, az900]
+certifications: [psd1, az900, cloud-quest]
 education: [systems-analyst]
 
 # Positions on the sheet, in order. The Claro position (hitss) also covers mdp-claro: its short override carries the
@@ -25,6 +25,5 @@ recent:
   items:
     - { ref: panoptic-board }
     - { ref: design-and-ship }
-    - text: "Daily work with Claude Code: multi-agent orchestration, hooks, test-first delivery."
 
 other_experience: [mdp-belmond, sanitas, cosapi, matzziel, metroil]

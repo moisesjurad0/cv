@@ -37,9 +37,9 @@ def test_the_real_profile_is_inside_every_limit(loaded):
 
 def test_measured_lengths_match_the_design_page(loaded):
     profile = loaded[0]
-    assert check_profile.utf16_len(profile["intro"]["headline"]) == 113
-    assert check_profile.utf16_len(profile["about"]["text"]) == 1979
-    assert max(check_profile.utf16_len(p["description"]) for p in profile["experience"]) == 1618
+    assert check_profile.utf16_len(profile["intro"]["headline"]) == 34
+    assert check_profile.utf16_len(profile["about"]["text"]) == 2065
+    assert max(check_profile.utf16_len(p["description"]) for p in profile["experience"]) == 1609
 
 
 def test_length_counts_like_javascript_utf16_units():
@@ -70,7 +70,7 @@ def test_a_field_exactly_at_its_limit_passes(loaded):
 
 def test_positions_with_more_skills_than_linkedin_takes_are_listed_not_failed(loaded):
     over = check_profile.skills_over_position_limit(*loaded)
-    assert over == {"unacem": 9, "self-employed": 9, "indra": 7, "hitss": 7, "sanitas": 6}
+    assert over == {"unacem": 11, "self-employed": 9, "indra": 7, "hitss": 7, "sanitas": 6}
 
 
 def test_check_command_exits_0_on_the_real_data_and_1_on_an_overlong_field(tmp_path):

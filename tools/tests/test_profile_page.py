@@ -77,4 +77,4 @@ def test_the_interface_never_says_linkedin_or_credits_a_theme(html):
 def test_the_print_page_has_the_text_and_no_tools():
     page = jekyll_lite.build(REPO)["/linkedin-version/print"]
     assert "copy.js" not in page and 'class="tool copy"' not in page
-    assert "I build Python backends" in page
+    assert "I build AI agents and the Python backends" in page
