@@ -1,4 +1,5 @@
-"""Content refresh of 2026-12-27: one public headline, no ECS anywhere, Kubernetes described as it was used."""
+"""Content refresh of 2026-12-27 and 2026-12-28: one public headline, no ECS anywhere, Kubernetes described as it was used,
+the agreed Telefonica and UNACEM sentences, AWS SAM shown with CloudFormation, the new skills."""
 import re
 
 import pytest
@@ -7,8 +8,13 @@ import check_profile
 import jekyll_lite
 from conftest import REPO
 
-HEADLINE = "Python Developer · AI Agents · LLM"
-KUBERNETES = "Ran scheduled jobs on Kubernetes."
+HEADLINE = ("Python Developer · AI Agents · FastAPI · Azure · AWS · Serverless | "
+            "Backend, end to end: from idea to production")
+KUBERNETES = ("Built Python bots that loaded, registered and closed customer claims, packaged with Docker and scheduled "
+              "as Kubernetes CronJobs, from every 10 minutes to twice a day. Shipped them through Bitbucket Pipelines, "
+              "with tests and SonarCloud checks, and Jenkins.")
+BLUE_GREEN = ("Built the blue-green deployment template for containerized apps on Azure App Service: warm-up check, "
+              "manual approval and slot swap. Automated access roles and a budget with alerts in Terraform.")
 OLD_TITLES = ("Python Engineer", "Python Backend Engineer", "AI Engineer")
 
 
@@ -42,12 +48,13 @@ def _all_text(profile):
 def test_the_headline_is_the_same_in_every_place(profile):
     assert profile["intro"]["headline"] == HEADLINE
     assert profile["intro"]["short"]["headline"] == HEADLINE
-    assert all(h.startswith(HEADLINE) for h in profile["intro"]["headline_alternatives"])
+    assert all(h.startswith("Python Developer · AI Agents") for h in profile["intro"]["headline_alternatives"])
+    assert len(HEADLINE) <= 220
 
 
 def test_the_meta_description_carries_the_headline_words():
     config = (REPO / "_config.yml").read_text(encoding="utf-8")
-    assert "Python Developer, AI Agents, LLM" in config
+    assert "Python Developer, AI Agents, FastAPI, Azure, AWS, Serverless" in config
 
 
 def test_no_old_title_is_left_in_any_data_file():
@@ -85,12 +92,60 @@ def test_vpc_is_only_a_personal_project(profile):
     assert "In personal projects, provisioned AWS infrastructure with Terraform: a VPC and an EC2 host" in self_employed
 
 
-def test_telefonica_says_scheduled_jobs_on_kubernetes_modestly(profile):
+def test_telefonica_says_what_the_bots_did_and_how_they_shipped(profile):
     indra = next(p for p in profile["experience"] if p["id"] == "indra")
     assert KUBERNETES in indra["description"]
+    assert "Ran scheduled jobs on Kubernetes." not in indra["description"]
+    assert "Jenkins" in indra["description"]
     text = indra["description"].lower()
-    for forbidden in ("expert", "cronjob", "administer", "cluster"):
-        assert forbidden not in text.replace("clusters", "")  # words he did not claim
+    for forbidden in ("expert", "administer", "aks", "azure kubernetes"):
+        assert forbidden not in re.findall(r"[a-z]+", text) and forbidden not in text.replace("tasks", ""), forbidden
+
+
+def test_unacem_has_the_blue_green_template_once(profile):
+    unacem = next(p for p in profile["experience"] if p["id"] == "unacem")
+    assert unacem["description"].count(BLUE_GREEN) == 1
+    assert unacem["end"] == "present"
+    assert unacem["description"].count("role assignments") == 0, "access roles are said once, in the new sentence"
+
+
+def test_aws_sam_shows_lambda_and_cloudformation(profile):
+    cloud = next(g for g in profile["skill_groups"] if g["id"] == "cloud")
+    assert "SAM" in cloud["items"] and "CloudFormation" in cloud["items"]
+    assert "SAM (CloudFormation)" in cloud["short"]["items"]
+    self_employed = next(p for p in profile["experience"] if p["id"] == "self-employed")
+    assert "AWS SAM (CloudFormation), AWS Lambda" in self_employed["description"]
+    assert "AWS SAM (CloudFormation)" in self_employed["short"]["bullets"][1]
+
+
+def test_new_skills_are_in_the_groups_and_the_list_but_not_in_the_headline(profile):
+    groups = {g["id"]: g["items"] for g in profile["skill_groups"]}
+    assert "Django" in groups["python-backend"]
+    shorts = {g["id"]: g["short"]["items"] for g in profile["skill_groups"] if "short" in g}
+    assert "Scrapy" in shorts["python-backend"] and "Playwright" in shorts["python-backend"]
+    assert "Prometheus" in shorts["devops"] and "Grafana" in shorts["devops"]
+    assert "Prometheus" in groups["devops"] and "Grafana" in groups["devops"]
+    for name in ("Playwright", "Scrapy"):
+        assert name in groups["python-backend"]
+    for name in ("Django", "Prometheus", "Grafana", "Scrapy", "Playwright"):
+        assert name in profile["skills"], name
+        assert name not in HEADLINE
+    assert len(profile["skills"]) == len(set(profile["skills"]))
+
+
+def test_no_claim_he_cannot_back_and_no_unpublished_link(profile):
+    for text in _all_text(profile):
+        assert not re.search(r"\bAKS\b|Azure Kubernetes|\bECS\b|canary|Azure Policy|full-?stack|front-?end", text, re.I), text
+        assert "personal practice" not in text.lower(), text
+    urls = {p["url"] for p in profile["projects"]}
+    assert urls == {
+        "https://github.com/moisesjurad0/panoptic-board",
+        "https://github.com/moisesjurad0/design-and-ship",
+        "https://github.com/moisesjurad0/scraper.quiz01.py.aws.serverless",
+        "https://github.com/moisesjurad0/scraper.quiz01.terraform",
+        "https://github.com/moisesjurad0/k8s-argoCD-app-of-apps-definition",
+    }
+    assert profile["intro"]["first_name"] + " " + profile["intro"]["last_name"] == "Moises Jurado"
 
 
 def test_kubernetes_is_not_labelled_personal_only_in_the_skill_groups(profile):
@@ -106,5 +161,6 @@ def test_aws_terraform_project_describes_only_what_the_repo_does(profile):
     assert "ECS" not in proj["description"]
 
 
-def test_the_one_page_cv_carries_the_kubernetes_sentence_too(pages):
+def test_the_one_page_cv_carries_the_new_sentences_too(pages):
     assert KUBERNETES in pages["/"]
+    assert BLUE_GREEN in pages["/"]

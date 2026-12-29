@@ -1,7 +1,7 @@
 TITLE Moises Jurado - Resume
-META description: CV of Moises Jurado - Python Developer, AI Agents, LLM
+META description: CV of Moises Jurado - Python Developer, AI Agents, FastAPI, Azure, AWS, Serverless
 Moises Jurado
-Python Developer · AI Agents · LLM
+Python Developer · AI Agents · FastAPI · Azure · AWS · Serverless | Backend, end to end: from idea to production
 HREF mailto:moises003@gmail.com
 moises003@gmail.com
 HREF https://www.linkedin.com/in/moisesjurad0
@@ -17,11 +17,11 @@ Core Skills
 AI Agents
 LangGraph, Claude Agent SDK, Azure AI Foundry, MCP servers, Claude Code
 Python / Backend
-FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Pandas, WeasyPrint
+FastAPI, Django, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Scrapy, Pandas, WeasyPrint
 Cloud (Azure / AWS)
-Azure App Service, Functions, Logic Apps, Key Vault, Service Bus · AWS Lambda, API Gateway, DynamoDB, SAM · Terraform
+Azure App Service, Functions, Logic Apps, Key Vault, Service Bus · AWS Lambda, API Gateway, DynamoDB, SAM (CloudFormation) · Terraform
 DevOps & CI/CD
-Azure DevOps, GitHub Actions, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal)
+Azure DevOps, GitHub Actions, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal), Prometheus, Grafana
 Databases
 PostgreSQL, Azure SQL, SQL Server, Oracle PL/SQL, SQLite
 Architecture & API
@@ -48,27 +48,27 @@ Python Developer
 Jan 2024 - Present
 Grupo UNACEM
 • joined via Digicem
-Built AI agents with LangGraph, the Claude Agent SDK and Azure AI Foundry, with persisted state and human approval.
+Built AI agents (LangGraph, Claude Agent SDK, Azure AI Foundry): persisted state, human approval.
 Built the REST APIs and database schemas (FastAPI, SQLAlchemy, SQLModel) of the Inventories backend behind the flagship Progresolplus platform.
 Designed an event-driven pipeline that centralized cement-bag orders: Azure Logic Apps captures each order email and FastAPI on Azure Functions loads it into Azure SQL.
-Ran CI/CD on Azure DevOps and managed Azure resources as code with Terraform.
+Built the blue-green deployment template for containerized apps on Azure App Service: warm-up check, manual approval and slot swap. Automated access roles and a budget with alerts in Terraform.
 Deployed and operated Python services on Azure App Service; built data-extraction and PDF tools.
 Tech: Python, LangGraph, Claude Agent SDK, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform
 Python Developer
 Dec 2022 - Dec 2023
 Self-employed
-Built a REST API with FastAPI, SQLAlchemy and PostgreSQL, containerized with Docker and deployed on Microsoft Azure.
-Shipped a serverless API on AWS (FastAPI on Lambda, API Gateway, DynamoDB) with AWS SAM, deployed from GitHub Actions behind a SonarCloud quality gate.
-In personal projects: Terraform on AWS (a VPC, an EC2 host) and GitOps on local Kubernetes with Helm and Argo CD.
+Built a REST API (FastAPI, SQLAlchemy, PostgreSQL), containerized with Docker, deployed on Azure.
+Shipped a serverless API on AWS (FastAPI on Lambda, API Gateway, DynamoDB) with AWS SAM (CloudFormation), deployed from GitHub Actions behind a SonarCloud quality gate.
+In personal projects: Terraform on AWS (VPC, EC2) and GitOps on local Kubernetes (Helm, Argo CD).
 Tech: Python, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS SAM, Terraform, Kubernetes, Argo CD
 Lean RPA Analyst
 Nov 2020 - Aug 2022
 Telefónica
 • via Indra
 Built Python RPA bots (Selenium, Pandas) for telecom claim processes before Osiptel and Indecopi.
-Technical lead: owned production deployments, monitoring and troubleshooting, and trained the team in DevOps practices.
-Ran scheduled jobs on Kubernetes.
-Tech: Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Linux
+Technical lead: production deployments, monitoring and troubleshooting; trained the team in DevOps.
+Built Python bots that loaded, registered and closed customer claims, packaged with Docker and scheduled as Kubernetes CronJobs, from every 10 minutes to twice a day. Shipped them through Bitbucket Pipelines, with tests and SonarCloud checks, and Jenkins.
+Tech: Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Jenkins, Linux
 Technical Leader & Software Developer
 Oct 2018 - Nov 2020
 Claro (América Móvil)

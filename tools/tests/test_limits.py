@@ -37,9 +37,9 @@ def test_the_real_profile_is_inside_every_limit(loaded):
 
 def test_measured_lengths_match_the_design_page(loaded):
     profile = loaded[0]
-    assert check_profile.utf16_len(profile["intro"]["headline"]) == 34
-    assert check_profile.utf16_len(profile["about"]["text"]) == 2065
-    assert max(check_profile.utf16_len(p["description"]) for p in profile["experience"]) == 1609
+    assert check_profile.utf16_len(profile["intro"]["headline"]) == 112
+    assert check_profile.utf16_len(profile["about"]["text"]) == 2083
+    assert max(check_profile.utf16_len(p["description"]) for p in profile["experience"]) == 1776
 
 
 def test_length_counts_like_javascript_utf16_units():

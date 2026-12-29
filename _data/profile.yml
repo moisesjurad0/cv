@@ -12,10 +12,10 @@
 intro:
   first_name: "Moises"
   last_name: "Jurado"
-  headline: "Python Developer · AI Agents · LLM"
+  headline: "Python Developer · AI Agents · FastAPI · Azure · AWS · Serverless | Backend, end to end: from idea to production"
   headline_alternatives:
-    - "Python Developer · AI Agents · LLM | FastAPI, SQLAlchemy, Azure, AWS, Docker, Terraform"
-    - "Python Developer · AI Agents · LLM | DevOps and infrastructure as code | Open source: panoptic-board"
+    - "Python Developer · AI Agents | FastAPI, SQLAlchemy, Azure, AWS, Docker, Terraform"
+    - "Python Developer · AI Agents | DevOps and infrastructure as code | Open source: panoptic-board"
   location: null
   industry: null
   timezone: "America/Lima"
@@ -29,7 +29,7 @@ intro:
     hackerrank: "moisesjurad0"
     leetcode: "moisesjurad0"
   short:
-    headline: "Python Developer · AI Agents · LLM"
+    headline: "Python Developer · AI Agents · FastAPI · Azure · AWS · Serverless | Backend, end to end: from idea to production"
 
 about:
   text: |-
@@ -54,7 +54,7 @@ about:
 
     AI agents and backend work where Python, cloud and delivery meet. I work remotely from Peru (UTC-5), in English and Spanish.
 
-    Core stack: Python, LangGraph, Claude Agent SDK, Azure AI Foundry, MCP, FastAPI, SQLAlchemy, Pydantic, Pytest, PostgreSQL, Azure SQL, Azure (App Service, Functions, Logic Apps, Key Vault), AWS (Lambda, API Gateway, DynamoDB, SAM), Terraform, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal projects), Azure DevOps, GitHub Actions.
+    Core stack: Python, LangGraph, Claude Agent SDK, Azure AI Foundry, MCP, FastAPI, SQLAlchemy, Pydantic, Pytest, PostgreSQL, Azure SQL, Azure (App Service, Functions, Logic Apps, Key Vault), AWS (Lambda, API Gateway, DynamoDB, SAM on CloudFormation), Terraform, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal projects), Azure DevOps, GitHub Actions.
 
     moises003@gmail.com · github.com/moisesjurad0
   top_skills:
@@ -99,7 +99,8 @@ experience:
       - Deployed and operated Python backend applications on Azure App Service.
       - Built data-extraction tools with Requests and Beautiful Soup, and automated PDF generation with WeasyPrint.
       - Ran CI/CD on Azure DevOps for the project repositories: pipelines, releases and approvals.
-      - Managed Azure resources as code with Terraform: role assignments, Storage and backup policies, with secrets in Azure Key Vault.
+      - Built the blue-green deployment template for containerized apps on Azure App Service: warm-up check, manual approval and slot swap. Automated access roles and a budget with alerts in Terraform.
+      - Managed Azure Storage and backup policies as code with Terraform, with secrets in Azure Key Vault.
       - Provisioned and configured the Azure Service Bus messaging infrastructure with Terraform and handed it over to the teammate who built on it.
       - Kept architecture and decisions documented as code with Markdown, Mermaid and Marp.
 
@@ -128,10 +129,10 @@ experience:
     short:
       via: "joined via Digicem"
       bullets:
-        - "Built AI agents with LangGraph, the Claude Agent SDK and Azure AI Foundry, with persisted state and human approval."
+        - "Built AI agents (LangGraph, Claude Agent SDK, Azure AI Foundry): persisted state, human approval."
         - "Built the REST APIs and database schemas (FastAPI, SQLAlchemy, SQLModel) of the Inventories backend behind the flagship Progresolplus platform."
         - "Designed an event-driven pipeline that centralized cement-bag orders: Azure Logic Apps captures each order email and FastAPI on Azure Functions loads it into Azure SQL."
-        - "Ran CI/CD on Azure DevOps and managed Azure resources as code with Terraform."
+        - "Built the blue-green deployment template for containerized apps on Azure App Service: warm-up check, manual approval and slot swap. Automated access roles and a budget with alerts in Terraform."
         - "Deployed and operated Python services on Azure App Service; built data-extraction and PDF tools."
       tech: "Python, LangGraph, Claude Agent SDK, FastAPI, SQLAlchemy, Azure SQL, App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure DevOps, Docker, Terraform"
   - id: "self-employed"
@@ -152,7 +153,7 @@ experience:
       - In personal projects, practised GitOps on local Kubernetes clusters: Helm charts deployed by Argo CD with the app-of-apps pattern.
       - Earned three credentials during the year: Professional Scrum Developer I, Microsoft Azure Fundamentals and AWS Cloud Quest: Cloud Practitioner.
 
-      Stack: Python, FastAPI, SQLAlchemy, PostgreSQL, Selenium, Playwright, Scrapy, Docker, GitHub Actions, AWS SAM, AWS Lambda, API Gateway, DynamoDB, Terraform, Kubernetes, Helm, Argo CD.
+      Stack: Python, FastAPI, SQLAlchemy, PostgreSQL, Selenium, Playwright, Scrapy, Docker, GitHub Actions, AWS SAM (CloudFormation), AWS Lambda, API Gateway, DynamoDB, Terraform, Kubernetes, Helm, Argo CD.
     skills:
       - "Python (Programming Language)"
       - "Amazon Web Services (AWS)"
@@ -168,9 +169,9 @@ experience:
       - "Client work of the year that can be named"
     short:
       bullets:
-        - "Built a REST API with FastAPI, SQLAlchemy and PostgreSQL, containerized with Docker and deployed on Microsoft Azure."
-        - "Shipped a serverless API on AWS (FastAPI on Lambda, API Gateway, DynamoDB) with AWS SAM, deployed from GitHub Actions behind a SonarCloud quality gate."
-        - "In personal projects: Terraform on AWS (a VPC, an EC2 host) and GitOps on local Kubernetes with Helm and Argo CD."
+        - "Built a REST API (FastAPI, SQLAlchemy, PostgreSQL), containerized with Docker, deployed on Azure."
+        - "Shipped a serverless API on AWS (FastAPI on Lambda, API Gateway, DynamoDB) with AWS SAM (CloudFormation), deployed from GitHub Actions behind a SonarCloud quality gate."
+        - "In personal projects: Terraform on AWS (VPC, EC2) and GitOps on local Kubernetes (Helm, Argo CD)."
       tech: "Python, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS SAM, Terraform, Kubernetes, Argo CD"
   - id: "indra"
     title: "Lean RPA Analyst"
@@ -188,11 +189,11 @@ experience:
       - Mentored teammates and ran DevOps training sessions for the team.
       - Managed the code repositories and proposed process improvements to stakeholders.
       - Worked with Blue Prism and its .NET modules (C# and Visual Basic).
-      - Ran scheduled jobs on Kubernetes.
+      - Built Python bots that loaded, registered and closed customer claims, packaged with Docker and scheduled as Kubernetes CronJobs, from every 10 minutes to twice a day. Shipped them through Bitbucket Pipelines, with tests and SonarCloud checks, and Jenkins.
 
       Stack: Python, Selenium, Requests, Pandas, Beautiful Soup, pysftp, SQLAlchemy, SQL Server, Docker, Kubernetes, Blue Prism, AWK.
 
-      Tools: Git, Bitbucket Pipelines, SonarCloud, Postman, Jira, Splunk. Process: Scrum.
+      Tools: Git, Bitbucket Pipelines, Jenkins, SonarCloud, Postman, Jira, Splunk. Process: Scrum.
     skills:
       - "Python (Programming Language)"
       - "Docker"
@@ -209,9 +210,9 @@ experience:
       via: "via Indra"
       bullets:
         - "Built Python RPA bots (Selenium, Pandas) for telecom claim processes before Osiptel and Indecopi."
-        - "Technical lead: owned production deployments, monitoring and troubleshooting, and trained the team in DevOps practices."
-        - "Ran scheduled jobs on Kubernetes."
-      tech: "Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Linux"
+        - "Technical lead: production deployments, monitoring and troubleshooting; trained the team in DevOps."
+        - "Built Python bots that loaded, registered and closed customer claims, packaged with Docker and scheduled as Kubernetes CronJobs, from every 10 minutes to twice a day. Shipped them through Bitbucket Pipelines, with tests and SonarCloud checks, and Jenkins."
+      tech: "Python, Selenium, Pandas, SQL Server, Docker, Kubernetes, Bitbucket Pipelines, Jenkins, Linux"
   - id: "hitss"
     title: "Technical Leader"
     employment_type: null
@@ -487,7 +488,7 @@ projects:
     end: null
   - id: "argocd-app-of-apps"
     name: "Argo CD app of apps"
-    description: "Personal practice: GitOps on a local Kubernetes cluster with Helm charts and Argo CD."
+    description: "GitOps on a local Kubernetes cluster with Helm charts and Argo CD, using the app-of-apps pattern."
     url: "https://github.com/moisesjurad0/k8s-argoCD-app-of-apps-definition"
     skills: []
     start: null
@@ -537,6 +538,11 @@ skills:
   - "ASP.NET"
   - "WCF"
   - "Technical Support"
+  - "Django"
+  - "Prometheus"
+  - "Grafana"
+  - "Scrapy"
+  - "Playwright"
 
 languages:
   - id: "spanish"
@@ -549,22 +555,22 @@ languages:
 skill_groups:
   - id: "python-backend"
     name: "Python and backend"
-    items: "Python, FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Scrapy, Pandas, Requests, Beautiful Soup, WeasyPrint, REST APIs, OpenAPI, RFC 9457"
+    items: "Python, FastAPI, Django, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Scrapy, Pandas, Requests, Beautiful Soup, WeasyPrint, REST APIs, OpenAPI, RFC 9457"
     short:
       name: "Python / Backend"
-      items: "FastAPI, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Pandas, WeasyPrint"
+      items: "FastAPI, Django, SQLAlchemy, SQLModel, Pydantic, Pytest, Playwright, Selenium, Scrapy, Pandas, WeasyPrint"
   - id: "cloud"
     name: "Cloud"
-    items: "Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL, AI Foundry), Amazon Web Services (Lambda, API Gateway, DynamoDB, SAM, CloudFormation, EC2)"
+    items: "Microsoft Azure (App Service, Functions, Logic Apps, Key Vault, Service Bus, Azure SQL, AI Foundry), Amazon Web Services (Lambda, API Gateway, DynamoDB, EC2, SAM on CloudFormation)"
     short:
       name: "Cloud (Azure / AWS)"
-      items: "Azure App Service, Functions, Logic Apps, Key Vault, Service Bus · AWS Lambda, API Gateway, DynamoDB, SAM · Terraform"
+      items: "Azure App Service, Functions, Logic Apps, Key Vault, Service Bus · AWS Lambda, API Gateway, DynamoDB, SAM (CloudFormation) · Terraform"
   - id: "devops"
     name: "DevOps and infrastructure as code"
-    items: "Azure DevOps, GitHub Actions, Bitbucket Pipelines, CI/CD, Docker, Docker Compose, Kubernetes (scheduled jobs), Helm and Argo CD (personal projects), Terraform, SonarCloud"
+    items: "Azure DevOps, GitHub Actions, Bitbucket Pipelines, CI/CD, Docker, Docker Compose, Kubernetes (scheduled jobs), Helm and Argo CD (personal projects), Terraform, SonarCloud, Jenkins, Prometheus, Grafana"
     short:
       name: "DevOps & CI/CD"
-      items: "Azure DevOps, GitHub Actions, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal)"
+      items: "Azure DevOps, GitHub Actions, Docker, Kubernetes (scheduled jobs), Helm and Argo CD (personal), Prometheus, Grafana"
   - id: "databases"
     name: "Databases"
     items: "PostgreSQL, Azure SQL, Microsoft SQL Server, Oracle Database (PL/SQL), SQLite, DynamoDB"

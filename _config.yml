@@ -1,6 +1,6 @@
 # Site settings. The content lives in _data/profile.yml (the single source) and _data/cv.yml (the one-page layout).
 title: Moises Jurado - CV
-description: CV of Moises Jurado - Python Developer, AI Agents, LLM
+description: CV of Moises Jurado - Python Developer, AI Agents, FastAPI, Azure, AWS, Serverless
 url: 'https://moisesjurad0.github.io'
 
 # The CI build passes the path GitHub reports (--baseurl), so the same commit serves /cv-next/ and /cv/.
