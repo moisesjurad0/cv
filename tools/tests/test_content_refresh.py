@@ -141,9 +141,8 @@ def test_no_claim_he_cannot_back_and_no_unpublished_link(profile):
     assert urls == {
         "https://github.com/moisesjurad0/panoptic-board",
         "https://github.com/moisesjurad0/design-and-ship",
-        "https://github.com/moisesjurad0/scraper.quiz01.py.aws.serverless",
-        "https://github.com/moisesjurad0/scraper.quiz01.terraform",
-        "https://github.com/moisesjurad0/k8s-argoCD-app-of-apps-definition",
+        "https://github.com/moisesjurad0/practice-exam-playwright-scraper",
+        "https://github.com/moisesjurad0/helm-argocd-gitops-k8s-template",
     }
     assert profile["intro"]["first_name"] + " " + profile["intro"]["last_name"] == "Moises Jurado"
 
@@ -155,10 +154,27 @@ def test_kubernetes_is_not_labelled_personal_only_in_the_skill_groups(profile):
     assert "Kubernetes (scheduled jobs)" in devops["short"]["items"]
 
 
-def test_aws_terraform_project_describes_only_what_the_repo_does(profile):
-    proj = next(p for p in profile["projects"] if p["id"] == "aws-terraform")
-    assert proj["description"].startswith("An AWS EC2 host as code")
+def test_the_exam_bot_replaces_the_two_older_projects(profile, pages):
+    ids = [p["id"] for p in profile["projects"]]
+    assert "questions-api-aws" not in ids
+    assert "aws-terraform" not in ids
+    proj = next(p for p in profile["projects"] if p["id"] == "practice-exam-bot")
+    assert proj["url"] == "https://github.com/moisesjurad0/practice-exam-playwright-scraper"
+    assert "sample exam" in proj["description"]
     assert "ECS" not in proj["description"]
+    assert "scraper.quiz01" not in "".join(pages.values())
+    assert any(proj["url"].split("//")[1] in html for html in pages.values())
+
+
+def test_the_gitops_template_replaces_the_2023_app_of_apps_project(profile, pages):
+    ids = [p["id"] for p in profile["projects"]]
+    assert "argocd-app-of-apps" not in ids
+    proj = next(p for p in profile["projects"] if p["id"] == "gitops-k8s-template")
+    assert proj["url"] == "https://github.com/moisesjurad0/helm-argocd-gitops-k8s-template"
+    for word in ("Helm", "Argo CD", "dev and prod", "kind", "GitHub Actions"):
+        assert word in proj["description"]
+    assert "k8s-argoCD-app-of-apps-definition" not in "".join(pages.values())
+    assert any(proj["url"].split("//")[1] in html for html in pages.values())
 
 
 def test_the_one_page_cv_carries_the_new_sentences_too(pages):

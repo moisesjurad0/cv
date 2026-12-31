@@ -33,7 +33,7 @@ def test_profile_has_every_section(profile):
 def test_record_counts_are_the_ones_of_the_old_files(profile):
     counts = {s: len(profile[s]) for s in ("experience", "education", "licenses", "projects", "languages",
                                            "skill_groups", "featured")}
-    assert counts == {"experience": 10, "education": 2, "licenses": 4, "projects": 5, "languages": 2,
+    assert counts == {"experience": 10, "education": 2, "licenses": 4, "projects": 4, "languages": 2,
                       "skill_groups": 7, "featured": 4}
 
 

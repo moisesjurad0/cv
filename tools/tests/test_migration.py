@@ -76,7 +76,9 @@ def _digest(value):
 
 
 def test_the_manifest_covers_the_whole_old_content():
-    assert len(MANIFEST) == 137
+    # 137 texts, minus the 9 of the three projects replaced on 2026-12-31 (questions-api-aws, aws-terraform,
+    # argocd-app-of-apps) by the exam bot and the GitOps template.
+    assert len(MANIFEST) == 128
     sections = {k.split(".")[0] for k in MANIFEST}
     assert {"intro", "about", "featured", "experience", "education", "licenses", "projects", "skill_groups",
             "languages", "projects_intro"} <= sections

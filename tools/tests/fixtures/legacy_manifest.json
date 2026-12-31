@@ -427,30 +427,6 @@
   "len": 49,
   "sha256": "b8851268974541b2add4a47222b6d03c0ab4d25825c8e0e1953b75b9e718388a"
  },
- "projects.argocd-app-of-apps.description": {
-  "len": 97,
-  "sha256": "f25034c8bea87ca3f14348768bdc7319a0af5639ac9a6daf785b76c591600c81"
- },
- "projects.argocd-app-of-apps.name": {
-  "len": 19,
-  "sha256": "13a60b49f5be81d38bcfadb063bcb23b4d570318177616e1e4d8a023f6a80be4"
- },
- "projects.argocd-app-of-apps.url": {
-  "len": 65,
-  "sha256": "610cf120c35e569276fbf912d0cffa869532e7661bfb261be1bd80889a7715a7"
- },
- "projects.aws-terraform.description": {
-  "len": 111,
-  "sha256": "ef9a552895aa769e80affec150b58b462f70569f92aaa22a820f30561c97272f"
- },
- "projects.aws-terraform.name": {
-  "len": 33,
-  "sha256": "f9cc46e34b5fc51330ed07edf1606e41cdde14025b7ea8ccc046577acbf581be"
- },
- "projects.aws-terraform.url": {
-  "len": 56,
-  "sha256": "6c8870df84753baaf9f8ec0e9c99bd2581845299e48140461751d0d63e8871df"
- },
  "projects.design-and-ship.description": {
   "len": 148,
   "sha256": "42fb32803969d1324ba374e5deb735fa2ddbfd629a95c93ee40292dd710f4544"
@@ -474,18 +450,6 @@
  "projects.panoptic-board.url": {
   "len": 46,
   "sha256": "68e47ca71a6dae24ed7515a2dd6dce5a91e409c98643c7252a60e2bf9a1ef58b"
- },
- "projects.questions-api-aws.description": {
-  "len": 107,
-  "sha256": "a7ef1e2f6753552f41e4b21011a7a7af7991e97270e1d8b17f99f3bc5186c4e5"
- },
- "projects.questions-api-aws.name": {
-  "len": 31,
-  "sha256": "b1647a314c483cbcba809efc827483261fecd5de1a85c959e858487c65c413f5"
- },
- "projects.questions-api-aws.url": {
-  "len": 64,
-  "sha256": "71cbae0bc5cb472c583103c6491d9c666084a8cc108f713738bb1229e9e39c75"
  },
  "projects_intro": {
   "len": 39,

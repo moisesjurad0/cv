@@ -472,24 +472,17 @@ projects:
     end: null
     short:
       description: "open-source Claude Code plugin for infrastructure changes: measure, design, get approval, execute once."
-  - id: "questions-api-aws"
-    name: "Questions API on AWS Serverless"
-    description: "FastAPI on AWS Lambda with API Gateway and DynamoDB, defined with AWS SAM and deployed from GitHub Actions."
-    url: "https://github.com/moisesjurad0/scraper.quiz01.py.aws.serverless"
+  - id: "practice-exam-bot"
+    name: "Practice exam bot"
+    description: "A Playwright bot that takes a sample exam, learns from the feedback and goes from 40% to 100%. FastAPI for AWS Lambda and DynamoDB (AWS SAM), Terraform, DDD, CQRS and hexagonal architecture, 440+ tests."
+    url: "https://github.com/moisesjurad0/practice-exam-playwright-scraper"
     skills: []
     start: null
     end: null
-  - id: "aws-terraform"
-    name: "AWS infrastructure with Terraform"
-    description: "An AWS EC2 host as code: security group, SSH key and a cloud-init script that starts the scraper bot in Docker."
-    url: "https://github.com/moisesjurad0/scraper.quiz01.terraform"
-    skills: []
-    start: null
-    end: null
-  - id: "argocd-app-of-apps"
-    name: "Argo CD app of apps"
-    description: "GitOps on a local Kubernetes cluster with Helm charts and Argo CD, using the app-of-apps pattern."
-    url: "https://github.com/moisesjurad0/k8s-argoCD-app-of-apps-definition"
+  - id: "gitops-k8s-template"
+    name: "GitOps template for Kubernetes"
+    description: "A template for Python services: one Helm chart and Argo CD (app of apps) keep dev and prod equal to Git. GitHub Actions checks the manifests and deploys both on a kind cluster."
+    url: "https://github.com/moisesjurad0/helm-argocd-gitops-k8s-template"
     skills: []
     start: null
     end: null
